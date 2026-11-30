@@ -16845,3 +16845,65 @@ Branch 'main' set up to track remote branch 'main' from 'origin'.
 [0;32m✓ Already up to date. No need Pull.[0m
 
 [0;32m[PUSH] Checking Local changes...[0m
+[1;33mChanges available. Will Commit & Push...[0m
+[main e37c70d] Auto sync - 2026-11-30 15:00:02
+ 61 files changed, 4285 insertions(+), 3373 deletions(-)
+ delete mode 100644 .metadata/.plugins/org.eclipse.jdt.core/2062237999.index
+ delete mode 100644 .metadata/.plugins/org.eclipse.jdt.core/2292845589.index
+ delete mode 100644 .metadata/.plugins/org.eclipse.jdt.core/2362070718.index
+ delete mode 100644 .metadata/.plugins/org.eclipse.jdt.core/244584223.index
+ delete mode 100644 .metadata/.plugins/org.eclipse.jdt.core/2518523314.index
+ delete mode 100644 .metadata/.plugins/org.eclipse.jdt.core/2722322282.index
+ delete mode 100644 .metadata/.plugins/org.eclipse.jdt.core/2917877643.index
+ delete mode 100644 .metadata/.plugins/org.eclipse.jdt.core/2918473307.index
+ delete mode 100644 .metadata/.plugins/org.eclipse.jdt.core/3480916246.index
+ delete mode 100644 .metadata/.plugins/org.eclipse.jdt.core/360587504.index
+ delete mode 100644 .metadata/.plugins/org.eclipse.jdt.core/3949919968.index
+ delete mode 100644 .metadata/.plugins/org.eclipse.jdt.core/4220280661.index
+ delete mode 100644 .metadata/.plugins/org.eclipse.jdt.core/625085141.index
+ delete mode 100644 .metadata/.plugins/org.eclipse.jdt.core/639570213.index
+ delete mode 100644 .metadata/.plugins/org.eclipse.jdt.core/816061121.index
+ delete mode 100644 .metadata/.plugins/org.eclipse.jdt.core/929950891.index
+ rewrite .metadata/.plugins/org.eclipse.jdt.core/externalLibsTimeStamps (93%)
+ rewrite .metadata/.plugins/org.eclipse.wildwebdeveloper.xml/system-catalog.xml (97%)
+ delete mode 100644 CurrencyExchange/target/classes/META-INF/MANIFEST.MF
+ delete mode 100644 CurrencyExchange/target/classes/META-INF/maven/com.currencyrate/CurrencyExchange/pom.properties
+ delete mode 100644 CurrencyExchange/target/classes/META-INF/maven/com.currencyrate/CurrencyExchange/pom.xml
+ delete mode 100644 ExcelToOracleInserter/target/classes/log4j2.xml
+ delete mode 100644 Junit/junittest/target/classes/META-INF/MANIFEST.MF
+ delete mode 100644 Junit/junittest/target/classes/META-INF/maven/com./junittest/pom.properties
+ delete mode 100644 Junit/junittest/target/classes/META-INF/maven/com./junittest/pom.xml
+ delete mode 100644 LLDPrograms/bin/.gitignore
+ delete mode 100644 ReadExcel/ReadExcel/target/classes/META-INF/MANIFEST.MF
+ delete mode 100644 ReadExcel/ReadExcel/target/classes/META-INF/maven/com/ReadExcel/pom.properties
+ delete mode 100644 ReadExcel/ReadExcel/target/classes/META-INF/maven/com/ReadExcel/pom.xml
+ delete mode 100644 Testproject/sodtest/target/classes/META-INF/MANIFEST.MF
+ delete mode 100644 Testproject/sodtest/target/classes/META-INF/maven/com.test.sod/sodtest/pom.properties
+ delete mode 100644 Testproject/sodtest/target/classes/META-INF/maven/com.test.sod/sodtest/pom.xml
+ delete mode 100644 demo/target/classes/META-INF/MANIFEST.MF
+ delete mode 100644 demo/target/classes/META-INF/maven/com.jwt/demo/pom.properties
+ delete mode 100644 demo/target/classes/META-INF/maven/com.jwt/demo/pom.xml
+ rewrite expense-manager/target/classes/com/expensemanager/dao/TransactionDAO$BuildResult.class (81%)
+ delete mode 100644 expensemanager/target/classes/logback.xml
+ delete mode 100644 log-search-swing/target/classes/META-INF/MANIFEST.MF
+ delete mode 100644 log-search-swing/target/classes/META-INF/maven/com.example/log-search-swing/pom.properties
+ delete mode 100644 log-search-swing/target/classes/META-INF/maven/com.example/log-search-swing/pom.xml
+ delete mode 100644 log-search-swing/target/classes/applicationContext.xml
+ delete mode 100644 workdrive-organizer/workdrive-organizer/target/classes/logback.xml
+ delete mode 100644 workdrive-organizer2/target/classes/logback.xml
+To https://github.com/krishna-tpt/tp_eclipse.git
+   1ad84d6..e37c70d  main -> main
+Branch 'main' set up to track remote branch 'main' from 'origin'.
+[0;32m✓ Push success![0m
+
+[1;33m========================================[0m
+[0;32m  Sync Complete! - 2026-11-30 15:00:07[0m
+[1;33m========================================[0m
+[1;33m========================================[0m
+[1;33m  Git Sync Started - 2026-11-30 18:00:01[0m
+[1;33m========================================[0m
+
+[0;32m[PULL] Remote changes checking...[0m
+[0;32m✓ Already up to date. No need Pull.[0m
+
+[0;32m[PUSH] Checking Local changes...[0m
