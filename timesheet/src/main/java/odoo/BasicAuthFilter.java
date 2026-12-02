@@ -48,4 +48,10 @@ public class BasicAuthFilter implements Filter {
         rs.setHeader("WWW-Authenticate", "Basic realm=\"Timesheet\"");
         rs.sendError(HttpServletResponse.SC_UNAUTHORIZED);
     }
+
+    // Servlet 3.1 containers (older Jetty) have no default implementation, so it must exist
+    @Override
+    public void destroy() {
+        // Nothing to clean up
+    }
 }

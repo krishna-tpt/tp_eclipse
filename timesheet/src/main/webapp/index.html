@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timesheet Entry</title>
+<style>
+body {
+	font-family: system-ui, sans-serif;
+	background: #f4f5f7;
+	margin: 0;
+	padding: 24px;
+}
+
+.card {
+	max-width: 960px;
+	margin: 0 auto;
+	background: #fff;
+	padding: 24px;
+	border-radius: 10px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, .1);
+}
+
+h2 {
+	margin-top: 0;
+}
+
+h3 {
+	margin: 24px 0 8px;
+	font-size: 16px;
+}
+
+label {
+	display: block;
+	margin: 14px 0 4px;
+	font-weight: 600;
+	font-size: 14px;
+}
+
+select, input[type=text], textarea {
+	width: 100%;
+	padding: 8px;
+	border: 1px solid #bbb;
+	border-radius: 6px;
+	font-size: 14px;
+	box-sizing: border-box;
+}
+
+.row {
+	display: flex;
+	gap: 12px;
+}
+
+.row>div {
+	flex: 1;
+}
+
+.labelrow {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+}
+
+.labelrow label.chk {
+	font-weight: 400;
+	font-size: 13px;
+	color: #444;
+	cursor: pointer;
+	margin-bottom: 4px;
+}
+
+.labelrow label.chk input {
+	margin-right: 4px;
+	vertical-align: middle;
+}
+
+.datebox {
+	position: relative;
+	display: flex;
+	gap: 6px;
+}
+
+.datebox button {
+	margin: 0;
+	width: 44px;
+	padding: 0;
+	background: #eee;
+	color: #333;
+	border: 1px solid #bbb;
+}
+
+#datePicker {
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.baddate {
+	border-color: #c62828 !important;
+	background: #fdecec;
+} /* complete but impossible date, example 30/02/2026 */
+button {
+	margin-top: 20px;
+	width: 100%;
+	padding: 10px;
+	background: #714b67;
+	color: #fff;
+	border: 0;
+	border-radius: 6px;
+	font-size: 15px;
+	cursor: pointer;
+}
+
+button:disabled {
+	opacity: .6;
+	cursor: wait;
+}
+
+#msg {
+	margin-top: 14px;
+	padding: 10px;
+	border-radius: 6px;
+	display: none;
+	font-size: 14px;
+}
+
+.ok {
+	background: #e3f6e8;
+	color: #1b6b32;
+}
+
+.err {
+	background: #fde8e8;
+	color: #9b1c1c;
+}
+
+.hint {
+	font-size: 12px;
+	color: #555;
+	margin-top: 4px;
+	min-height: 16px;
+}
+
+.hint.bad {
+	color: #9b1c1c;
+}
+
+.hint.good {
+	color: #1b6b32;
+}
+
+/* Day summary */
+.summary {
+	display: flex;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.box {
+	flex: 1;
+	min-width: 220px;
+	background: #f7f3f6;
+	border: 1px solid #e3d6df;
+	border-radius: 8px;
+	padding: 10px 12px;
+}
+
+.box .t {
+	font-size: 12px;
+	color: #666;
+	text-transform: uppercase;
+	letter-spacing: .03em;
+}
+
+.box .v {
+	font-size: 22px;
+	font-weight: 700;
+	margin: 2px 0;
+}
+
+.box .s {
+	font-size: 13px;
+	color: #555;
+}
+
+.muted {
+	color: #777;
+	font-size: 13px;
+}
+
+.refresh {
+	width: auto;
+	margin: 0 0 0 8px;
+	padding: 2px 10px;
+	font-size: 12px;
+	background: #eee;
+	color: #333;
+	border: 1px solid #bbb;
+}
+
+.mini {
+	width: auto;
+	margin: 0 4px 0 0;
+	padding: 4px 10px;
+	font-size: 12px;
+}
+
+.mini.cancel {
+	background: #eee;
+	color: #333;
+	border: 1px solid #bbb;
+}
+
+/* Sheet style table: every cell is editable */
+table.sheet {
+	width: 100%;
+	border-collapse: collapse;
+	table-layout: fixed;
+	font-size: 13px;
+	margin-top: 6px;
+}
+
+table.sheet th, table.sheet td {
+	border: 1px solid #ccc;
+	padding: 0;
+	text-align: left;
+	vertical-align: top;
+}
+
+table.sheet th {
+	background: #eee;
+	padding: 6px 8px;
+}
+
+table.sheet th.num {
+	text-align: right;
+}
+
+table.sheet td.ro {
+	padding: 6px 8px;
+	background: #fafafa;
+	color: #444;
+}
+
+table.sheet select, table.sheet textarea, table.sheet input[type=text] {
+	width: 100%;
+	box-sizing: border-box;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	padding: 6px 8px;
+	font: inherit;
+	font-size: 13px;
+	display: block;
+	margin: 0;
+}
+
+table.sheet textarea {
+	resize: none;
+	overflow: hidden;
+}
+
+table.sheet input.hrs {
+	text-align: right;
+}
+
+table.sheet select:hover, table.sheet textarea:hover, table.sheet input[type=text]:hover
+	{
+	background: #f3eef2;
+}
+
+table.sheet select:focus, table.sheet textarea:focus, table.sheet input[type=text]:focus
+	{
+	outline: 2px solid #714b67;
+	outline-offset: -2px;
+	background: #fff;
+}
+
+table.sheet .bad {
+	outline: 2px solid #c62828;
+	outline-offset: -2px;
+	background: #fdecec;
+}
+
+table.sheet tr.dirty td {
+	background: #fffbe6;
+}
+
+table.sheet tr.dirty td.ro {
+	background: #fff6cc;
+}
+
+table.sheet tr.moving td {
+	background: #e3efff;
+} /* date changed: the entry moves to another date */
+table.sheet tr.moving td.ro {
+	background: #d6e6fb;
+}
+
+table.sheet tfoot td {
+	font-weight: 700;
+	background: #f7f7f7;
+	padding: 6px 8px;
+}
+
+table.sheet td.num {
+	text-align: right;
+}
+
+/* Date cell of the table: read only text, the calendar is the only way to change it */
+table.sheet td.dtcell {
+	position: relative;
+}
+
+table.sheet input.dt {
+	cursor: pointer;
+	padding-right: 26px;
+}
+
+table.sheet .calico {
+	position: absolute;
+	right: 7px;
+	top: 6px;
+	font-size: 12px;
+	pointer-events: none;
+	opacity: .7;
+}
+
+table.sheet .dtpick {
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+	pointer-events: none;
+	border: 0;
+	padding: 0;
+}
+
+/* Save bar: visible only when something is changed */
+.savebar {
+	display: none;
+	align-items: center;
+	gap: 8px;
+	margin-top: 10px;
+	padding: 8px 10px;
+	background: #fffbe6;
+	border: 1px solid #e6d98a;
+	border-radius: 6px;
+	font-size: 13px;
+}
+
+.savebar.show {
+	display: flex;
+}
+
+.savebar .mini {
+	margin: 0;
+}
+</style>
+</head>
+<body>
+	<div class="card">
+		<h2>Timesheet Entry</h2>
+
+		<label for="project">Project</label> <select id="project"><option>Loading...</option></select>
+
+		<div class="labelrow">
+			<label for="task">Task</label> <label class="chk"><input
+				type="checkbox" id="showDone"> Show Done tasks</label>
+		</div>
+		<select id="task" disabled><option>Select a project
+				first</option></select> <label for="activity">Activity</label> <select id="activity"><option>Loading...</option></select>
+
+		<div class="row">
+			<div>
+				<label for="date">Date (DD/MM/YYYY)</label>
+				<div class="datebox">
+					<input type="text" id="date" placeholder="DD/MM/YYYY"
+						maxlength="10" autocomplete="off">
+					<button type="button" id="calBtn" title="Pick a date">&#128197;</button>
+					<input type="date" id="datePicker" tabindex="-1">
+				</div>
+			</div>
+			<div>
+				<label for="hours">Hours (H.MM)</label> <input type="text"
+					id="hours" inputmode="decimal" placeholder="2.30"
+					autocomplete="off">
+				<div class="hint" id="hoursHint"></div>
+			</div>
+		</div>
+
+		<label for="desc">Description</label>
+		<textarea id="desc" rows="3" placeholder="What did you work on?"></textarea>
+
+		<button id="save">Save Timesheet</button>
+		<div id="msg"></div>
+
+		<h3>
+			Day summary
+			<button type="button" class="refresh" id="refresh">Refresh</button>
+		</h3>
+		<div class="summary">
+			<div class="box">
+				<div class="t">Attendance (after 30 min break)</div>
+				<div class="v" id="attNet">-</div>
+				<div class="s" id="attInfo">Loading...</div>
+			</div>
+			<div class="box">
+				<div class="t">Timesheet logged</div>
+				<div class="v" id="tsTotal">-</div>
+				<div class="s" id="tsInfo">Loading...</div>
+			</div>
+		</div>
+
+		<h3>
+			Timesheets on this date
+			<button type="button" class="refresh" id="copyBtn">Copy</button>
+		</h3>
+		<div class="muted">Click any cell to edit it (project cannot be
+			changed). Click the Date cell to pick another date from the calendar,
+			the entry then moves to that date. A Save button appears when
+			something is changed.</div>
+		<div class="hint" id="editMsg"></div>
+		<div id="tableWrap">
+			<div class="muted">Loading...</div>
+		</div>
+
+		<div class="savebar" id="saveBar">
+			<span id="dirtyCount"></span>
+			<button type="button" class="mini" id="saveAll">Save changes</button>
+			<button type="button" class="mini cancel" id="discardAll">Discard</button>
+		</div>
+	</div>
+
+	<script>
+const $ = id => document.getElementById(id);
+
+// Defaults preselected on page load (you can change them in the dropdowns)
+const DEFAULT_PROJECT_ID = "27";    // Michelin Camso Support
+const DEFAULT_ACTIVITY_ID = "29";   // Implementation
+
+let activitiesCache = [];   // activity list, reused by the table rows
+let lastRows = [];          // timesheet rows of the loaded date (the saved values)
+let loadedIso = null;       // date (YYYY-MM-DD) currently shown in the table
+let rowStates = [];         // one entry per table row: { r, idx, tr, dateEl, datePick, taskSel, actSel, descEl, hrsEl }
+const editTaskCache = {};   // projectId -> Promise of tasks, shared by all rows of that project
+
+// ---------- helpers ----------
+
+// Fetch JSON and throw the server error message on failure
+async function getJson(url, opts) {
+  const r = await fetch(url, opts);
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.error || r.statusText);
+  return d;
+}
+
+// Fill a dropdown with items, label comes from labelFn
+function fill(select, items, labelFn, placeholder) {
+  select.innerHTML = "";
+  const first = document.createElement("option");
+  first.value = "";
+  first.textContent = placeholder;
+  select.appendChild(first);
+  items.forEach(it => {
+    const o = document.createElement("option");
+    o.value = it.id;
+    o.textContent = labelFn(it);   // textContent avoids HTML injection
+    select.appendChild(o);
+  });
+}
+
+function hasOption(select, value) {
+  return Array.prototype.some.call(select.options, o => o.value === String(value));
+}
+
+// Select a value only when that option exists in the dropdown
+function selectIfExists(select, value) {
+  if (value !== null && value !== undefined && value !== "" && hasOption(select, value)) {
+    select.value = String(value);
+  }
+}
+
+function show(text, ok) {
+  const m = $("msg");
+  m.textContent = text;
+  m.className = ok ? "ok" : "err";
+  m.style.display = "block";
+}
+
+// Message line above the table
+function setEditMsg(text, ok) {
+  const el = $("editMsg");
+  el.textContent = text;
+  el.className = "hint" + (text ? (ok ? " good" : " bad") : "");
+}
+
+const pad = n => String(n).padStart(2, "0");
+
+// DD/MM/YYYY -> YYYY-MM-DD (null when invalid, example 30/02/2026)
+function dmyToIso(s) {
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s.trim());
+  if (!m) return null;
+  const d = +m[1], mo = +m[2], y = +m[3];
+  const dt = new Date(y, mo - 1, d);
+  if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+  return y + "-" + pad(mo) + "-" + pad(d);
+}
+
+// YYYY-MM-DD -> DD/MM/YYYY
+function isoToDmy(s) {
+  if (!s) return "";
+  const p = s.split("-");
+  return p[2] + "/" + p[1] + "/" + p[0];
+}
+
+// While typing a date: keep only digits and insert the slashes (05112026 -> 05/11/2026)
+function fmtTyping(s) {
+  const v = s.replace(/\D/g, "").slice(0, 8);
+  if (v.length > 4) return v.slice(0, 2) + "/" + v.slice(2, 4) + "/" + v.slice(4);
+  if (v.length > 2) return v.slice(0, 2) + "/" + v.slice(2);
+  return v;
+}
+
+// Open the native calendar of a hidden date input (falls back to a click on older browsers)
+function openCalendar(input) {
+  try { input.showPicker(); } catch (err) { input.click(); }
+}
+
+// ---------- ONE time format everywhere: H.MM (8.30 = 8 hours 30 minutes) ----------
+
+// Total minutes -> "8.30"
+function fmtHM(totalMin) {
+  return Math.floor(totalMin / 60) + "." + pad(totalMin % 60);
+}
+
+// Decimal hours coming from Odoo (8.5) -> total minutes (510)
+function decToMin(h) {
+  return Math.round(h * 60);
+}
+
+// Parse the typed value "2.30" (or "2.3", "2") -> { minutes, decimal } or null when invalid
+function parseHM(s) {
+  s = s.trim().replace(",", ".");
+  const m = /^(\d{1,2})(?:\.(\d{1,2}))?$/.exec(s);
+  if (!m) return null;
+  const h = +m[1];
+  // "2.3" means 2.30, so the minutes are padded to two digits on the right
+  const mm = m[2] === undefined ? 0 : +(m[2].padEnd(2, "0"));
+  if (mm > 59) return null;
+  const total = h * 60 + mm;
+  if (total <= 0) return null;
+  return { minutes: total, decimal: total / 60 };
+}
+
+// Decimal hours sent to Odoo (2.30 typed -> 2.5)
+function toOdooHours(hm) {
+  return String(Math.round(hm.decimal * 1e6) / 1e6);
+}
+
+// Live hint under the hours field of the entry form
+$("hours").addEventListener("input", () => {
+  const hint = $("hoursHint");
+  const v = $("hours").value;
+  if (!v.trim()) { hint.textContent = ""; hint.className = "hint"; return; }
+  const p = parseHM(v);
+  if (p) {
+    hint.textContent = "= " + Math.floor(p.minutes / 60) + "h " + pad(p.minutes % 60) + "m";
+    hint.className = "hint";
+  } else {
+    hint.textContent = "Use H.MM, minutes 00-59 (example 2.30 = 2h 30m)";
+    hint.className = "hint bad";
+  }
+});
+
+// ---------- unsaved changes guard ----------
+
+function hasUnsaved() {
+  return rowStates.some(isDirty);
+}
+
+// True when it is fine to leave the current table (nothing changed or the user agrees)
+function guardUnsaved() {
+  return !hasUnsaved() || confirm("You have unsaved changes in the table. They will be lost. Continue?");
+}
+
+window.addEventListener("beforeunload", e => {
+  if (hasUnsaved()) { e.preventDefault(); e.returnValue = ""; }
+});
+
+// Ctrl+S saves the table changes
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s" && hasUnsaved()) {
+    e.preventDefault();
+    saveChanges();
+  }
+});
+
+// ---------- date field (entry form) ----------
+
+const dateEl = $("date");
+const t = new Date();
+dateEl.value = pad(t.getDate()) + "/" + pad(t.getMonth() + 1) + "/" + t.getFullYear();
+
+// Switch the table to the typed / picked date
+function changeDate() {
+  const iso = dmyToIso(dateEl.value);
+  if (!iso || iso === loadedIso) return;
+  if (!guardUnsaved()) {
+    // Keep the old date when the user does not want to lose the changes
+    if (loadedIso) dateEl.value = isoToDmy(loadedIso);
+    return;
+  }
+  setEditMsg("", true);
+  loadDay();
+}
+
+// Auto insert the slashes while typing
+dateEl.addEventListener("input", () => {
+  dateEl.value = fmtTyping(dateEl.value);
+  // Red box while a complete date is not a real date (example 30/02/2026)
+  dateEl.classList.toggle("baddate", dateEl.value.length === 10 && !dmyToIso(dateEl.value));
+  if (dateEl.value.length === 10) changeDate();
+});
+
+// Calendar button opens the native picker, the value is shown as DD/MM/YYYY
+$("calBtn").addEventListener("click", () => {
+  const p = $("datePicker");
+  p.value = dmyToIso(dateEl.value) || "";
+  openCalendar(p);
+});
+$("datePicker").addEventListener("change", () => {
+  if ($("datePicker").value) {
+    dateEl.value = isoToDmy($("datePicker").value);
+    dateEl.classList.remove("baddate");
+    changeDate();
+  }
+});
+
+// ---------- day summary ----------
+
+let dayToken = 0;   // ignore stale responses when the date changes quickly
+
+async function loadDay() {
+  const iso = dmyToIso(dateEl.value);
+  if (!iso) return;
+  const token = ++dayToken;
+  try {
+    const d = await getJson("api/day?date=" + iso);
+    if (token !== dayToken) return;
+    loadedIso = iso;
+    renderDay(d);
+  } catch (e) {
+    if (token !== dayToken) return;
+    show(e.message, false);
+  }
+}
+
+function renderDay(d) {
+  // Attendance box (H.MM)
+  const a = d.attendance || {};
+  if (a.found) {
+    const incompleteOnly = a.incomplete && a.grossMinutes === 0;
+    $("attNet").textContent = incompleteOnly ? "-" : fmtHM(a.netMinutes) + " Hrs";
+    let info = "In " + a.firstIn;
+    if (a.open) info += " | Out: not yet (now " + a.nowTime + ")";
+    else if (a.lastOut) info += " | Out " + a.lastOut;
+    if (a.incomplete) info += " | Out time missing in some entries";
+    if (!incompleteOnly) info += " | Gross " + fmtHM(a.grossMinutes) + " - " + fmtHM(a.breakMinutes) + " break";
+    $("attInfo").textContent = info;
+  } else {
+    $("attNet").textContent = "-";
+    $("attInfo").textContent = a.note || "No attendance record for this date";
+  }
+
+  lastRows = d.timesheets || [];
+  renderTsBox();
+
+  // Fresh task lists for the edit dropdowns
+  Object.keys(editTaskCache).forEach(k => delete editTaskCache[k]);
+  renderTable();
+}
+
+// Timesheet box shows the saved values
+function renderTsBox() {
+  const totalMin = lastRows.reduce((s, r) => s + decToMin(r.hours), 0);
+  $("tsTotal").textContent = lastRows.length ? fmtHM(totalMin) + " Hrs" : "0.00 Hrs";
+  $("tsInfo").textContent = lastRows.length + (lastRows.length === 1 ? " entry" : " entries");
+}
+
+$("refresh").addEventListener("click", () => {
+  if (!guardUnsaved()) return;
+  setEditMsg("", true);
+  loadDay();
+});
+
+// ---------- timesheet table: every cell is editable like a sheet ----------
+
+// Tasks of one project (Done tasks included), loaded once and shared by all rows
+function getProjectTasks(pid) {
+  if (!editTaskCache[pid]) {
+    editTaskCache[pid] = getJson("api/tasks?projectId=" + pid + "&includeDone=true")
+      .catch(e => { delete editTaskCache[pid]; throw e; });
+  }
+  return editTaskCache[pid];
+}
+
+function autosize(ta) {
+  ta.style.height = "auto";
+  ta.style.height = (ta.scrollHeight + 2) + "px";
+}
+
+function renderTable() {
+  const wrap = $("tableWrap");
+  wrap.innerHTML = "";
+  rowStates = [];
+
+  if (!lastRows.length) {
+    const p = document.createElement("div");
+    p.className = "muted";
+    p.textContent = "No timesheet entries for this date.";
+    wrap.appendChild(p);
+    updateDirty();
+    return;
+  }
+
+  const table = document.createElement("table");
+  table.className = "sheet";
+
+  // Fixed column widths so long task names do not stretch the table
+  const cg = document.createElement("colgroup");
+  ["13%", "12%", "19%", "13%", "35%", "8%"].forEach(w => {
+    const c = document.createElement("col");
+    c.style.width = w;
+    cg.appendChild(c);
+  });
+  table.appendChild(cg);
+
+  const head = table.createTHead().insertRow();
+  ["Date", "Project", "Task", "Activity", "Description", "Hrs (H.MM)"].forEach((h, i) => {
+    const th = document.createElement("th");
+    th.textContent = h;
+    if (i === 5) th.className = "num";
+    head.appendChild(th);
+  });
+
+  const body = table.createTBody();
+  lastRows.forEach((r, i) => rowStates.push(buildRow(body, r, i)));
+
+  const foot = table.createTFoot().insertRow();
+  const label = foot.insertCell();
+  label.colSpan = 5;
+  label.textContent = "Total";
+  const tot = foot.insertCell();
+  tot.className = "num";
+  tot.id = "liveTotal";
+
+  wrap.appendChild(table);
+  rowStates.forEach(st => autosize(st.descEl));   // heights need the table to be in the page
+  updateDirty();
+}
+
+// One editable row
+function buildRow(body, r, idx) {
+  const tr = body.insertRow();
+  const st = { r, idx, tr };
+
+  // Date: read only text (DD/MM/YYYY). Only the calendar can change it, so a wrong date like 30 Feb is impossible
+  st.dateEl = document.createElement("input");
+  st.dateEl.type = "text";
+  st.dateEl.className = "dt";
+  st.dateEl.readOnly = true;
+  st.dateEl.title = "Click to pick a date";
+  st.dateEl.value = isoToDmy(r.date);
+
+  st.datePick = document.createElement("input");   // hidden native calendar
+  st.datePick.type = "date";
+  st.datePick.className = "dtpick";
+  st.datePick.tabIndex = -1;
+
+  const ico = document.createElement("span");
+  ico.className = "calico";
+  ico.textContent = "\u{1F4C5}";
+
+  const dc = tr.insertCell();
+  dc.className = "dtcell";
+  dc.appendChild(st.dateEl);
+  dc.appendChild(ico);
+  dc.appendChild(st.datePick);
+
+  const openPicker = () => {
+    st.datePick.value = dmyToIso(st.dateEl.value) || "";
+    openCalendar(st.datePick);
+  };
+  st.dateEl.addEventListener("click", openPicker);
+  st.dateEl.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPicker(); }
+  });
+  st.datePick.addEventListener("change", () => {
+    if (st.datePick.value) {
+      st.dateEl.value = isoToDmy(st.datePick.value);
+      st.dateEl.classList.remove("bad");
+      updateDirty();
+    }
+  });
+
+  // Project is read only
+  const pc = tr.insertCell();
+  pc.className = "ro";
+  pc.textContent = r.project;
+
+  // Task: show the current task first, the full list replaces it once loaded
+  st.taskSel = document.createElement("select");
+  const cur = document.createElement("option");
+  cur.value = r.taskId === null ? "" : String(r.taskId);
+  cur.textContent = r.taskId === null ? "-- Select task --" : r.task;
+  st.taskSel.appendChild(cur);
+  tr.insertCell().appendChild(st.taskSel);
+
+  // Activity
+  st.actSel = document.createElement("select");
+  fill(st.actSel, activitiesCache, a => a.name, "-- none --");
+  if (r.activityId !== null && !hasOption(st.actSel, r.activityId)) {
+    const o = document.createElement("option");
+    o.value = String(r.activityId);
+    o.textContent = r.activity;
+    st.actSel.appendChild(o);
+  }
+  selectIfExists(st.actSel, r.activityId);
+  tr.insertCell().appendChild(st.actSel);
+
+  // Description
+  st.descEl = document.createElement("textarea");
+  st.descEl.rows = 1;
+  st.descEl.value = r.description;
+  tr.insertCell().appendChild(st.descEl);
+
+  // Hours (H.MM)
+  st.hrsEl = document.createElement("input");
+  st.hrsEl.type = "text";
+  st.hrsEl.className = "hrs";
+  st.hrsEl.value = fmtHM(decToMin(r.hours));
+  tr.insertCell().appendChild(st.hrsEl);
+
+  // Any change re-checks the changed rows, the total and the save bar
+  [st.taskSel, st.actSel, st.descEl, st.hrsEl].forEach(el => {
+    const handler = () => {
+      el.classList.remove("bad");
+      if (el === st.descEl) autosize(st.descEl);
+      updateDirty();
+    };
+    el.addEventListener("input", handler);
+    el.addEventListener("change", handler);
+  });
+
+  // Replace the single task option with the full task list of this project
+  getProjectTasks(r.projectId).then(tasks => {
+    const keep = st.taskSel.value;
+    fill(st.taskSel, tasks, k => k.name + (k.stage ? "  [" + k.stage + "]" : ""), "-- Select task --");
+    // The current task may be in a stage that is not listed: keep it as an option
+    if (r.taskId !== null && !hasOption(st.taskSel, r.taskId)) {
+      const o = document.createElement("option");
+      o.value = String(r.taskId);
+      o.textContent = r.task;
+      st.taskSel.appendChild(o);
+    }
+    selectIfExists(st.taskSel, keep);
+    updateDirty();
+  }).catch(e => setEditMsg(e.message, false));
+
+  return st;
+}
+
+// A row is changed when any of its cells differs from the saved value
+function isDirty(st) {
+  const r = st.r;
+  if (st.dateEl.value.trim() !== isoToDmy(r.date)) return true;
+  if (st.taskSel.value !== (r.taskId === null ? "" : String(r.taskId))) return true;
+  if (st.actSel.value !== (r.activityId === null ? "" : String(r.activityId))) return true;
+  if (st.descEl.value !== r.description) return true;
+
+  const origMin = decToMin(r.hours);
+  if (st.hrsEl.value.trim() === fmtHM(origMin)) return false;
+  const hm = parseHM(st.hrsEl.value);
+  return !hm || hm.minutes !== origMin;
+}
+
+// Refresh the highlights, the live total and the save bar
+function updateDirty() {
+  let changed = 0;
+  let moving = 0;
+  let totalMin = 0;
+  rowStates.forEach(st => {
+    const d = isDirty(st);
+    // A valid date different from the loaded date means the entry will move away from this table
+    const iso = dmyToIso(st.dateEl.value);
+    const leaves = d && iso !== null && iso !== loadedIso;
+
+    st.tr.classList.toggle("dirty", d && !leaves);
+    st.tr.classList.toggle("moving", leaves);
+    if (d) changed++;
+    if (leaves) moving++;
+
+    // Moved rows no longer belong to this date, so they are left out of the total
+    if (!leaves) {
+      const hm = parseHM(st.hrsEl.value);
+      totalMin += hm ? hm.minutes : decToMin(st.r.hours);   // invalid hours keep the saved value in the total
+    }
+  });
+
+  const lt = $("liveTotal");
+  if (lt) lt.textContent = fmtHM(totalMin);
+
+  $("saveBar").classList.toggle("show", changed > 0);
+  $("dirtyCount").textContent = changed + (changed === 1 ? " row changed" : " rows changed")
+          + (moving ? " (" + moving + " will move to another date)" : "");
+}
+
+// Save every changed row to Odoo
+async function saveChanges() {
+  const dirty = rowStates.filter(isDirty);
+  if (!dirty.length) return;
+
+  // Validate all changed rows first, nothing is sent when something is wrong
+  let error = null;
+  dirty.forEach(st => [st.dateEl, st.taskSel, st.actSel, st.descEl, st.hrsEl].forEach(el => el.classList.remove("bad")));
+  for (const st of dirty) {
+    const n = st.idx + 1;
+    if (!dmyToIso(st.dateEl.value)) {
+      st.dateEl.classList.add("bad");
+      error = error || "Row " + n + ": pick a valid date";
+    }
+    if (!parseHM(st.hrsEl.value)) {
+      st.hrsEl.classList.add("bad");
+      error = error || "Row " + n + ": enter hours as H.MM, minutes 00-59 (example 2.30 = 2h 30m)";
+    }
+    if (!st.taskSel.value) {
+      st.taskSel.classList.add("bad");
+      error = error || "Row " + n + ": select a task";
+    }
+    if (!st.descEl.value.trim()) {
+      st.descEl.classList.add("bad");
+      error = error || "Row " + n + ": description is required";
+    }
+  }
+  if (error) {
+    setEditMsg(error, false);
+    return;
+  }
+
+  $("saveAll").disabled = true;
+  $("discardAll").disabled = true;
+  let done = 0;
+  let moved = 0;
+  let failure = null;
+
+  for (const st of dirty) {
+    const hm = parseHM(st.hrsEl.value);
+    const desc = st.descEl.value.trim();
+    const newIso = dmyToIso(st.dateEl.value);
+    try {
+      await getJson("api/timesheet/update", {
+        method: "POST",
+        body: new URLSearchParams({
+          id: st.r.id,
+          date: newIso,
+          taskId: st.taskSel.value,
+          activityId: st.actSel.value,
+          hours: toOdooHours(hm),
+          description: desc
+        })
+      });
+
+      // The saved values become the new baseline of this row
+      const r = st.r;
+      if (newIso !== loadedIso) moved++;
+      r.date = newIso;
+      r.taskId = Number(st.taskSel.value);
+      r.task = st.taskSel.options[st.taskSel.selectedIndex].textContent;
+      r.activityId = st.actSel.value === "" ? null : Number(st.actSel.value);
+      r.activity = st.actSel.value === "" ? "" : st.actSel.options[st.actSel.selectedIndex].textContent;
+      r.description = desc;
+      r.hours = hm.decimal;
+      st.dateEl.value = isoToDmy(newIso);
+      st.descEl.value = desc;
+      st.hrsEl.value = fmtHM(hm.minutes);
+      done++;
+    } catch (e) {
+      failure = "Row " + (st.idx + 1) + ": " + e.message;
+      break;
+    }
+  }
+
+  $("saveAll").disabled = false;
+  $("discardAll").disabled = false;
+
+  if (!failure) {
+    setEditMsg(done + (done === 1 ? " entry" : " entries") + " updated"
+            + (moved ? " (" + moved + " moved to another date)" : ""), true);
+    await loadDay();   // refresh the boxes and the table
+  } else {
+    // Saved rows are no longer changed, the failed row keeps the edits
+    setEditMsg("Saved " + done + " of " + dirty.length + ". " + failure, false);
+    updateDirty();
+  }
+}
+
+$("saveAll").addEventListener("click", saveChanges);
+$("discardAll").addEventListener("click", () => {
+  setEditMsg("", true);
+  renderTable();   // rebuild from the saved values
+});
+window.addEventListener("resize", () => rowStates.forEach(st => autosize(st.descEl)));
+
+//---------- copy the saved timesheets of the loaded date ----------
+
+//true adds the hours after each line, example: 1. Description (2.30 Hrs)
+const COPY_WITH_HOURS = false;
+
+//Copy text to the clipboard (the clipboard API needs https or localhost, so http:// pages use the fallback)
+async function copyText(text) {
+if (navigator.clipboard && window.isSecureContext) {
+ await navigator.clipboard.writeText(text);
+ return;
+}
+// Fallback for http:// pages
+const ta = document.createElement("textarea");
+ta.value = text;
+ta.style.position = "fixed";
+ta.style.left = "-9999px";
+ta.style.top = "0";
+document.body.appendChild(ta);
+ta.focus();
+ta.select();
+let ok = false;
+try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+document.body.removeChild(ta);
+if (!ok) throw new Error("The browser did not allow copying");
+}
+
+$("copyBtn").addEventListener("click", async () => {
+if (!lastRows.length) {
+ setEditMsg("No timesheet entries to copy for this date", false);
+ return;
+}
+// One numbered line per entry: 1. description (line breaks inside a description become spaces)
+const text = lastRows.map((r, i) => {
+ const line = r.description.replace(/\s*[\r\n]+\s*/g, " ").trim();
+ return (i + 1) + ". " + line + (COPY_WITH_HOURS ? " (" + fmtHM(decToMin(r.hours)) + " Hrs)" : "");
+}).join("\n");
+
+try {
+ await copyText(text);
+ setEditMsg("Copied " + lastRows.length + (lastRows.length === 1 ? " entry" : " entries")
+         + (hasUnsaved() ? " (saved values only, unsaved changes are not included)" : ""), true);
+} catch (e) { setEditMsg(e.message, false); }
+});
+
+// ---------- tasks (entry form) ----------
+
+// Load the tasks of the selected project; "Show Done tasks" adds the Done stage
+async function loadTasks() {
+  const pid = $("project").value;
+  const taskSel = $("task");
+  if (!pid) {
+    fill(taskSel, [], x => x, "Select a project first");
+    taskSel.disabled = true;
+    return;
+  }
+  const prev = taskSel.value;   // keep the selected task when only the checkbox changes
+  taskSel.disabled = true;
+  fill(taskSel, [], x => x, "Loading tasks...");
+  try {
+    const tasks = await getJson("api/tasks?projectId=" + pid + "&includeDone=" + $("showDone").checked);
+    fill(taskSel, tasks, k => k.name + (k.stage ? "  [" + k.stage + "]" : ""),
+         tasks.length ? "-- Select task --" : "-- No tasks found --");
+    selectIfExists(taskSel, prev);
+    taskSel.disabled = false;
+  } catch (e) { show(e.message, false); }
+}
+
+$("project").addEventListener("change", loadTasks);
+$("showDone").addEventListener("change", loadTasks);
+
+// ---------- initial load ----------
+
+(async () => {
+  try {
+    const [projects, activities] = await Promise.all([getJson("api/projects"), getJson("api/activities")]);
+    activitiesCache = activities;
+    fill($("project"), projects, p => p.name, "-- Select project --");
+    fill($("activity"), activities, a => a.name, "-- Select activity --");
+
+    // Preselect the default project and activity, then load the tasks of that project
+    selectIfExists($("project"), DEFAULT_PROJECT_ID);
+    selectIfExists($("activity"), DEFAULT_ACTIVITY_ID);
+    await loadTasks();
+  } catch (e) { show(e.message, false); }
+  // The table needs the activity list, so it is loaded after the dropdowns
+  loadDay();
+})();
+
+// ---------- save (new entry) ----------
+
+$("save").addEventListener("click", async () => {
+  const iso = dmyToIso(dateEl.value);
+  if (!iso) {
+    show("Enter a valid date as DD/MM/YYYY", false);
+    return;
+  }
+  const hm = parseHM($("hours").value);
+  if (!hm) {
+    show("Enter hours as H.MM, minutes 00-59 (example 2.30 = 2h 30m)", false);
+    return;
+  }
+  const body = new URLSearchParams({
+    projectId: $("project").value,
+    taskId: $("task").value,
+    activityId: $("activity").value,
+    date: iso,
+    hours: toOdooHours(hm),   // Odoo expects decimal hours (2.30 -> 2.5)
+    description: $("desc").value
+  });
+  if (!body.get("projectId") || !body.get("taskId") || !body.get("description").trim()) {
+    show("Project, task, hours and description are required", false);
+    return;
+  }
+  // The table is reloaded after saving, so unsaved table edits would be lost
+  if (!guardUnsaved()) return;
+
+  $("save").disabled = true;
+  try {
+    const r = await getJson("api/timesheet", { method: "POST", body });
+    show("Timesheet saved (" + fmtHM(hm.minutes) + " Hrs). Odoo id = " + r.id, true);
+    // Keep project/task/activity for the next entry, clear the rest
+    $("hours").value = "";
+    $("hoursHint").textContent = "";
+    $("desc").value = "";
+    setEditMsg("", true);
+    loadDay();   // refresh the table and totals
+  } catch (e) { show(e.message, false); }
+  $("save").disabled = false;
+});
+</script>
+</body>
+</html>
