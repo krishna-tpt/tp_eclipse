@@ -42,12 +42,17 @@ public class OdooClient {
     // Used when the Odoo user has no timezone configured
     private static final String DEFAULT_TZ = "Asia/Kolkata";
 
-    // Load connection details from odoo.properties on the classpath
+ // Load connection details: odoo.properties is optional (local), environment variables override it (cloud)
     static {
         try (InputStream in = OdooClient.class.getResourceAsStream("/odoo.properties")) {
-            P.load(in);
+            if (in != null) P.load(in);
         } catch (Exception e) {
             throw new RuntimeException("Cannot load odoo.properties", e);
+        }
+        // ODOO_URL, ODOO_DB, ODOO_USER, ODOO_APIKEY
+        for (String k : new String[]{"odoo.url", "odoo.db", "odoo.user", "odoo.apikey"}) {
+            String env = System.getenv(k.toUpperCase().replace('.', '_'));
+            if (env != null && !env.trim().isEmpty()) P.setProperty(k, env.trim());
         }
     }
 
