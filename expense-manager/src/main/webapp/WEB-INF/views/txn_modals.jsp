@@ -380,6 +380,17 @@ if (request.getAttribute("incomeCategories") == null) {
 						</c:forEach>
 					</select>
 				</div>
+				<div class="form-group">
+					<label>Payment Type</label> <select name="paymentType"
+						tabindex="55">
+						<option value="">&#8212;</option>
+						<c:forEach var="pt" items="${paymentTypes}">
+							<option value="${pt.name}" ${pt['default'] ? 'selected' : ''}>${pt.name}</option>
+						</c:forEach>
+					</select>
+				</div>
+				<div id="kwSuggestion"
+					style="display: none; cursor: pointer; margin: .4rem 0; padding: .45rem .7rem; border-radius: 8px; background: #fef9c3; color: #854d0e; font-size: .82rem"></div>
 				<div class="form-group" style="grid-column: 1/-1">
 					<label>Note</label> <input type="text" name="note" tabindex="6"
 						placeholder="Optional">
@@ -448,197 +459,6 @@ if (request.getAttribute("incomeCategories") == null) {
 		</form>
 	</div>
 </div>
-
-<!-- <script>
-	// ── Tab switch: Income <-> Expense (shared modal) ───────
-	function switchTxnTab(type) {
-		var isIncome = (type === 'INCOME');
-
-		document.getElementById('txnTypeField').value = type;
-
-		// Tab buttons
-		document.getElementById('txnTabIncomeBtn').classList.toggle('active', isIncome);
-		document.getElementById('txnTabExpenseBtn').classList.toggle('active', !isIncome);
-
-		// Title + submit button styling
-		var title = document.getElementById('txnModalTitle');
-		var submitBtn = document.getElementById('txnSubmitBtn');
-		if (isIncome) {
-			title.textContent = '+ Add Income';
-			title.style.color = 'var(--green)';
-			submitBtn.textContent = 'Save Income';
-			submitBtn.classList.remove('btn-danger');
-			submitBtn.classList.add('btn-success');
-		} else {
-			title.textContent = '+ Add Expense';
-			title.style.color = 'var(--red)';
-			submitBtn.textContent = 'Save Expense';
-			submitBtn.classList.remove('btn-success');
-			submitBtn.classList.add('btn-danger');
-		}
-
-		// Category dropdown — show only matching type options
-		document.querySelectorAll('#incCategorySelect option.cat-opt-INCOME')
-			.forEach(function(o) { o.style.display = isIncome ? '' : 'none'; });
-		document.querySelectorAll('#incCategorySelect option.cat-opt-EXPENSE')
-			.forEach(function(o) { o.style.display = isIncome ? 'none' : ''; });
-		document.getElementById('incCategorySelect').value = '';
-
-		// Reset sub-category
-		var subSel = document.getElementById('incSubCatSelect');
-		subSel.value = '';
-		subSel.disabled = true;
-		subSel.querySelectorAll('option[data-cat]').forEach(function(o) { o.style.display = 'none'; });
-
-		// Custom fields — show only matching type's block
-		var incCustom = document.getElementById('incomeCustomFields');
-		var expCustom = document.getElementById('expenseCustomFields');
-		if (incCustom) incCustom.style.display = isIncome ? '' : 'none';
-		if (expCustom) expCustom.style.display = isIncome ? 'none' : '';
-	}
-
-	// Open modal in a specific tab — call this from the Income/Expense buttons
-	function openTxnModal(type) {
-		switchTxnTab(type);
-		openModal('incomeModal');
-	}
-
-	// ── Enter key → submit active form ──────────────────────
-	document.addEventListener('keydown', function(e) {
-		if (e.key !== 'Enter')
-			return;
-		if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'BUTTON')
-			return;
-
-		var openModalEl = document.querySelector('.modal-overlay.open');
-		if (!openModalEl)
-			return;
-
-		var form = openModalEl.querySelector('form');
-		if (form) {
-			e.preventDefault();
-			form.requestSubmit();
-		}
-	});
-
-	// ── Sub-category filter ─────────────────────────────────
-	function filterSubCat(prefix) {
-		var catSel = document.getElementById(prefix + 'CategorySelect');
-		var subSel = document.getElementById(prefix + 'SubCatSelect');
-		var selCat = catSel.value;
-
-		subSel.value = '';
-		var opts = subSel.querySelectorAll('option[data-cat]');
-		var has = false;
-		opts.forEach(function(o) {
-			var show = o.getAttribute('data-cat') === selCat;
-			o.style.display = show ? '' : 'none';
-			if (show)
-				has = true;
-		});
-		subSel.disabled = !has;
-	}
-
-	// ── Gather ad-hoc custom fields before submit ───────────
-	function prepareSubmit(formId) {
-		var form = document.getElementById(formId);
-		form.querySelectorAll('[name="_cfk"]').forEach(function(kEl, i) {
-			var k = kEl.value.trim();
-			if (!k)
-				return;
-			var vEl = form.querySelectorAll('[name="_cfv"]')[i];
-			var inp = document.createElement('input');
-			inp.type = 'hidden';
-			inp.name = 'custom_' + k.toLowerCase().replace(/[^a-z0-9]+/g, '_');
-			inp.value = vEl ? vEl.value : '';
-			form.appendChild(inp);
-		});
-		return true;
-	}
-
-	// ── Auto-fill datetime on open ──────────────────────────
-	document.addEventListener('DOMContentLoaded', function() {
-		var now = new Date();
-		var local = new Date(now - now.getTimezoneOffset() * 60000)
-				.toISOString().slice(0, 16);
-		document.querySelectorAll('input[type="datetime-local"]').forEach(
-				function(el) {
-					if (!el.value)
-						el.value = local;
-				});
-	});
-
-	const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
-
-	function validateFileSize(input) {
-		const error = document.getElementById("fileError");
-
-		if (input.files.length > 0) {
-			const file = input.files[0];
-
-			if (file.size > MAX_FILE_SIZE) {
-				error.style.display = "block";
-				alert("Selected file exceeds 5 MB limit.");
-
-				input.value = "";
-				return false;
-			}
-		}
-
-		error.style.display = "none";
-		return true;
-	}
-
-	async function submitForm(e, formId) {
-		e.preventDefault();
-		prepareSubmit(formId);
-
-		const form = document.getElementById(formId);
-		const formData = new FormData(form);
-
-		try {
-			const resp = await fetch(form.action, {
-				method : 'POST',
-				body : formData
-			});
-
-			showInlineMsg(formId, '✓ Transaction Saved!', 'success');
-			form.reset();
-
-			const now = new Date();
-			const local = new Date(now - now.getTimezoneOffset() * 60000)
-					.toISOString().slice(0, 16);
-			form.querySelector('input[type="datetime-local"]').value = local;
-
-			loadSummary();
-
-		} catch (err) {
-			showInlineMsg(formId, '✗ Save failed: ' + err.message, 'error');
-		}
-		return false;
-	}
-
-	function showInlineMsg(formId, msg, type) {
-		const form = document.getElementById(formId);
-		let msgDiv = form.querySelector('.inline-msg');
-		if (!msgDiv) {
-			msgDiv = document.createElement('div');
-			msgDiv.className = 'inline-msg';
-			form.prepend(msgDiv);
-		}
-		msgDiv.textContent = msg;
-
-		// plain if/else for colors
-		const bg = (type === 'success') ? '#d1fae5' : '#fee2e2';
-		const color = (type === 'success') ? '#065f46' : '#991b1b';
-
-		msgDiv.style.cssText = 'padding:.5rem .75rem;border-radius:6px;'
-				+ 'margin-bottom:.75rem;font-size:.85rem;'
-				+ 'background:' + bg + ';color:' + color + ';';
-
-		setTimeout(() => msgDiv.remove(), 3000);
-	}
-</script> -->
 
 <script>
 	// ── Tab switch ──────────────────────────────────────────
@@ -784,7 +604,7 @@ if (request.getAttribute("incomeCategories") == null) {
                     // its "--:--:-- --" placeholder — restore it too, and
                     // keep the analog clock picker's internal state in sync
                     if (snapParts[1]) {
-                        document.getElementById('txnTimeInput').value = snapParts[1].slice(0, 5);
+                        document.getElementById('txnTimeInput').value = snapParts[1];
                         var tParts = snapParts[1].split(':');
                         var h24s = parseInt(tParts[0], 10);
                         var mins = parseInt(tParts[1], 10);
@@ -906,6 +726,46 @@ if (request.getAttribute("incomeCategories") == null) {
     // Plain Enter → Save
     submitTxn((e.shiftKey || e.ctrlKey) ? 'continue' : 'save');
 });
+
+	// ── Keyword → category suggestion + note autocomplete (ported from
+	// Android TransactionEntryActivity) ─────────────────────────
+	var kwTimer = null, kwMatch = null, noteTimer = null;
+	var CTXK = '${pageContext.request.contextPath}';
+	var noteEl = document.querySelector('#incomeForm [name="note"]');
+	var kwChip = document.getElementById('kwSuggestion');
+	if (noteEl && kwChip) {
+		noteEl.addEventListener('input', function() {
+			clearTimeout(kwTimer);
+			clearTimeout(noteTimer);
+			var v = this.value.trim();
+			if (v.length < 3) { kwChip.style.display = 'none'; return; }
+			kwTimer = setTimeout(function() {
+				var type = document.getElementById('txnTypeField').value;
+				fetch(CTXK + '/keywords/suggest?note=' + encodeURIComponent(v) + '&type=' + type)
+					.then(function(r) { return r.json(); })
+					.then(function(d) {
+						if (d.categoryName) {
+							kwMatch = d;
+							kwChip.textContent = '\uD83D\uDCA1 ' + d.categoryName
+								+ (d.subCategoryName ? ' \u25B8 ' + d.subCategoryName : '')
+								+ ' \u2014 tap to apply';
+							kwChip.style.display = 'block';
+						} else { kwMatch = null; kwChip.style.display = 'none'; }
+					}).catch(function() {});
+			}, 350);
+		});
+		kwChip.addEventListener('click', function() {
+			if (!kwMatch) return;
+			var catSel = document.getElementById('incCategorySelect');
+			catSel.value = kwMatch.category;
+			filterSubCat('inc');
+			if (kwMatch.subCategory) {
+				var subSel = document.getElementById('incSubCatSelect');
+				subSel.value = kwMatch.subCategory;
+			}
+			kwChip.style.display = 'none';
+		});
+	}
 
 	// ── Auto-fill datetime on load ───────────────────────────
 	document.addEventListener('DOMContentLoaded', function() {

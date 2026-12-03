@@ -223,9 +223,27 @@
 	margin: 0 0 .75rem;
 }
 
+.log-section {
+	background: #fff;
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	padding: 1rem;
+	max-width: 850px;
+	margin: 0 auto;
+}
+
+/*  .log-row {
+	display: grid;
+	grid-template-columns: 500px 90px 70px 80px;
+	gap: .5rem;
+	font-size: .76rem;
+	padding: .3rem 0;
+	border-bottom: 1px solid var(--border);
+	align-items: center;
+}  */
 .log-row {
 	display: grid;
-	grid-template-columns: 1fr 90px 70px 80px;
+	grid-template-columns: minmax(0, 400px) 150px 120px 80px;
 	gap: .5rem;
 	font-size: .76rem;
 	padding: .3rem 0;
@@ -433,12 +451,11 @@
 
 	<c:forEach var="lg" items="${recentLogs}">
 		<div class="log-row">
-			<span style="font-weight: 500">${lg.schedulerName} <c:if
+			<span style="font-weight: 500">${lg.schedulerName}<c:if
 					test="${not empty lg.message}">
 					<span title="${lg.message}"
-						style="cursor: help; color: var(--text-2)">&#8505;</span>
-				</c:if>
-			</span> <span class="text-muted" style="font-size: .72rem">${lg.startedAt}</span>
+						style="cursor: help; color: var(--text-2); margin-left: .3rem">&#8505;</span>
+				</c:if></span> <span class="text-muted" style="font-size: .72rem">${lg.startedAtDisplay}</span>
 			<span><span class="status-badge ${lg.status}">${lg.status}</span></span>
 			<span class="text-muted">${lg.durationDisplay}</span>
 		</div>
