@@ -17198,3 +17198,266 @@ Branch 'main' set up to track remote branch 'main' from 'origin'.
 [0;32m✓ Already up to date. No need Pull.[0m
 
 [0;32m[PUSH] Checking Local changes...[0m
+[1;33mChanges available. Will Commit & Push...[0m
+[main 130145e] Auto sync - 2026-12-03 12:00:03
+ 271 files changed, 13460 insertions(+), 237 deletions(-)
+ delete mode 100644 expense-manager/.gitignore
+ create mode 100644 expense-manager/src/main/java/com/expensemanager/dao/BudgetTemplateDAO.java
+ create mode 100644 expense-manager/src/main/java/com/expensemanager/dao/KeywordMappingDAO.java
+ create mode 100644 expense-manager/src/main/java/com/expensemanager/dao/PaymentTypeDAO.java
+ create mode 100644 expense-manager/src/main/java/com/expensemanager/dao/RecycleBinDAO.java
+ create mode 100644 expense-manager/src/main/java/com/expensemanager/dao/SettlementLinkDAO.java
+ create mode 100644 expense-manager/src/main/java/com/expensemanager/model/KeywordMapping.java
+ create mode 100644 expense-manager/src/main/java/com/expensemanager/model/PaymentType.java
+ create mode 100644 expense-manager/src/main/java/com/expensemanager/model/SettlementLink.java
+ create mode 100644 expense-manager/src/main/java/com/expensemanager/servlet/BudgetTemplateServlet.java
+ create mode 100644 expense-manager/src/main/java/com/expensemanager/servlet/FoodTrackerServlet.java
+ create mode 100644 expense-manager/src/main/java/com/expensemanager/servlet/InsightsServlet.java
+ create mode 100644 expense-manager/src/main/java/com/expensemanager/servlet/KeywordSuggestServlet.java
+ create mode 100644 expense-manager/src/main/java/com/expensemanager/servlet/RecycleBinServlet.java
+ create mode 100644 expense-manager/src/main/java/com/expensemanager/servlet/SettlementServlet.java
+ create mode 100644 expense-manager/src/main/webapp/WEB-INF/views/foodtracker.jsp
+ create mode 100644 expense-manager/src/main/webapp/WEB-INF/views/insights.jsp
+ create mode 100644 expense-manager/src/main/webapp/WEB-INF/views/recycle.jsp
+ create mode 100644 expense-manager/src/main/webapp/WEB-INF/views/settlement.jsp
+ rewrite expense-manager/target/classes/com/expensemanager/dao/AuditLogDAO.class (87%)
+ create mode 100644 expense-manager/target/classes/com/expensemanager/dao/BackupDAO.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/dao/BudgetDAO.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/dao/BudgetTemplateDAO.class
+ rewrite expense-manager/target/classes/com/expensemanager/dao/CashBookDAO.class (91%)
+ rewrite expense-manager/target/classes/com/expensemanager/dao/CategoryDAO.class (97%)
+ rewrite expense-manager/target/classes/com/expensemanager/dao/ColumnDefinitionDAO.class (95%)
+ create mode 100644 expense-manager/target/classes/com/expensemanager/dao/KeywordMappingDAO.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/dao/PaymentTypeDAO.class
+ rewrite expense-manager/target/classes/com/expensemanager/dao/ReceiptDAO.class (93%)
+ create mode 100644 expense-manager/target/classes/com/expensemanager/dao/RecycleBinDAO.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/dao/SchedulerDAO.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/dao/SettlementLinkDAO.class
+ rewrite expense-manager/target/classes/com/expensemanager/dao/SubCategoryDAO.class (100%)
+ rewrite expense-manager/target/classes/com/expensemanager/dao/TransactionDAO$BuildResult.class (93%)
+ rewrite expense-manager/target/classes/com/expensemanager/dao/TransactionDAO.class (89%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/AuditLog.class (98%)
+ create mode 100644 expense-manager/target/classes/com/expensemanager/model/BackupMetadata$BackupMode.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/model/BackupMetadata$BackupStatus.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/model/BackupMetadata$BackupType.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/model/BackupMetadata.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/model/Budget.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/model/BudgetCategory.class
+ rewrite expense-manager/target/classes/com/expensemanager/model/CashBook.class (97%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/Category.class (93%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/ColumnDefinition.class (91%)
+ create mode 100644 expense-manager/target/classes/com/expensemanager/model/DayGroup.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/model/KeywordMapping.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/model/PaymentType.class
+ rewrite expense-manager/target/classes/com/expensemanager/model/Receipt.class (93%)
+ create mode 100644 expense-manager/target/classes/com/expensemanager/model/SchedulerConfig.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/model/SchedulerLog.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/model/SettlementLink.class
+ rewrite expense-manager/target/classes/com/expensemanager/model/SubCategory.class (100%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/Transaction$Type.class (99%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/Transaction.class (98%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/TransactionFilter.class (96%)
+ create mode 100644 expense-manager/target/classes/com/expensemanager/model/WorkDriveFile.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/service/BackupScheduler.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/service/BackupService$RM.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/service/BackupService.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/service/ExportService$PageFooter.class
+ rewrite expense-manager/target/classes/com/expensemanager/service/ExportService.class (95%)
+ create mode 100644 expense-manager/target/classes/com/expensemanager/service/FilesApiService$DownloadResult.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/service/FilesApiService.class
+ rewrite expense-manager/target/classes/com/expensemanager/service/GmailService$1.class (86%)
+ rewrite expense-manager/target/classes/com/expensemanager/service/GmailService.class (86%)
+ create mode 100644 expense-manager/target/classes/com/expensemanager/service/NeonSyncService$SyncResult.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/service/NeonSyncService$TableResult.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/service/NeonSyncService.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/service/SchedulerEngine.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/service/ZohoTokenService.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/servlet/AuditLogServlet.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/servlet/BackupServlet.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/servlet/BudgetServlet.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/servlet/BudgetTemplateServlet.class
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/CalendarServlet.class (93%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/CashBookServlet.class (94%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/CategoryServlet.class (89%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/ColumnServlet.class (88%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/EditTransactionServlet.class (95%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/ExportServlet.class (91%)
+ create mode 100644 expense-manager/target/classes/com/expensemanager/servlet/FoodTrackerServlet.class
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/HomeServlet.class (93%)
+ create mode 100644 expense-manager/target/classes/com/expensemanager/servlet/InsightsServlet.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/servlet/KeywordSuggestServlet.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/servlet/LogServlet$CapturePrintStream.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/servlet/LogServlet$InMemoryAppender.class
+ create mode 100644 expense-manager/target/classes/com/expensemanager/servlet/LogServlet.class
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/ReceiptServlet.class (91%)
+ create mode 100644 expense-manager/target/classes/com/expensemanager/servlet/RecycleBinServlet.class
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/ReportServlet.class (96%)
+ create mode 100644 expense-manager/target/classes/com/expensemanager/servlet/SchedulerServlet.class
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/SettingsServlet.class (94%)
+ create mode 100644 expense-manager/target/classes/com/expensemanager/servlet/SettlementServlet.class
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/TransactionServlet.class (91%)
+ rewrite expense-manager/target/classes/com/expensemanager/util/AppContextListener.class (92%)
+ rewrite expense-manager/target/classes/com/expensemanager/util/BookFilter.class (89%)
+ rewrite expense-manager/target/classes/com/expensemanager/util/DBConnection.class (93%)
+ create mode 100644 expense-manager/target/classes/logback.xml
+ create mode 100644 expense-manager/target/classes/neon_config.properties
+ create mode 100644 expense-manager/target/classes/scripts.sql
+ create mode 100644 expense-manager/target/expense-manager.war
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/dao/AuditLogDAO.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/dao/BackupDAO.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/dao/BudgetDAO.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/dao/BudgetTemplateDAO.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/dao/CashBookDAO.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/dao/CategoryDAO.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/dao/ColumnDefinitionDAO.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/dao/KeywordMappingDAO.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/dao/PaymentTypeDAO.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/dao/ReceiptDAO.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/dao/RecycleBinDAO.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/dao/SchedulerDAO.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/dao/SettlementLinkDAO.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/dao/SubCategoryDAO.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/dao/TransactionDAO$BuildResult.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/dao/TransactionDAO.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/model/AuditLog.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/model/BackupMetadata$BackupMode.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/model/BackupMetadata$BackupStatus.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/model/BackupMetadata$BackupType.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/model/BackupMetadata.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/model/Budget.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/model/BudgetCategory.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/model/CashBook.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/model/Category.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/model/ColumnDefinition.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/model/DayGroup.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/model/KeywordMapping.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/model/PaymentType.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/model/Receipt.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/model/SchedulerConfig.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/model/SchedulerLog.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/model/SettlementLink.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/model/SubCategory.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/model/Transaction$Type.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/model/Transaction.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/model/TransactionFilter.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/model/WorkDriveFile.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/service/BackupScheduler.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/service/BackupService$RM.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/service/BackupService.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/service/ExportService$PageFooter.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/service/ExportService.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/service/FilesApiService$DownloadResult.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/service/FilesApiService.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/service/GmailService$1.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/service/GmailService.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/service/NeonSyncService$SyncResult.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/service/NeonSyncService$TableResult.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/service/NeonSyncService.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/service/SchedulerEngine.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/service/ZohoTokenService.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/servlet/AuditLogServlet.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/servlet/BackupServlet.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/servlet/BudgetServlet.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/servlet/BudgetTemplateServlet.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/servlet/CalendarServlet.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/servlet/CashBookServlet.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/servlet/CategoryServlet.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/servlet/ColumnServlet.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/servlet/EditTransactionServlet.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/servlet/ExportServlet.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/servlet/FoodTrackerServlet.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/servlet/HomeServlet.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/servlet/InsightsServlet.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/servlet/KeywordSuggestServlet.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/servlet/LogServlet$CapturePrintStream.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/servlet/LogServlet$InMemoryAppender.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/servlet/LogServlet.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/servlet/ReceiptServlet.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/servlet/RecycleBinServlet.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/servlet/ReportServlet.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/servlet/SchedulerServlet.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/servlet/SettingsServlet.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/servlet/SettlementServlet.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/servlet/TransactionServlet.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/util/AppContextListener.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/util/BookFilter.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/com/expensemanager/util/DBConnection.class
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/logback.xml
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/neon_config.properties
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/classes/scripts.sql
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/SparseBitSet-1.3.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/byte-buddy-1.14.9.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/checker-qual-3.42.0.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/commons-codec-1.16.0.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/commons-collections4-4.4.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/commons-compress-1.25.0.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/commons-io-2.15.0.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/commons-math3-3.6.1.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/curvesapi-1.08.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/gson-2.10.1.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/itextpdf-5.5.13.3.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/jackson-annotations-2.17.0.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/jackson-core-2.17.0.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/jackson-databind-2.17.0.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/jakarta.activation-2.0.1.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/jakarta.activation-api-2.1.3.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/jakarta.el-api-5.0.0.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/jakarta.mail-2.0.1.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/jakarta.servlet.jsp.jstl-3.0.1.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/jakarta.servlet.jsp.jstl-api-3.0.0.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/json-20231013.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/log4j-api-2.21.1.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/logback-classic-1.5.3.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/logback-core-1.5.3.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/poi-5.2.5.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/poi-ooxml-5.2.5.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/poi-ooxml-lite-5.2.5.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/postgresql-42.7.3.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/slf4j-api-2.0.12.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/lib/xmlbeans-5.2.0.jar
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/views/audit_log.jsp
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/views/backup.jsp
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/views/books.jsp
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/views/budget-form.jsp
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/views/budget.jsp
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/views/bulk-transaction.jsp
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/views/calendar.jsp
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/views/export_bar.jsp
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/views/foodtracker.jsp
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/views/footer.jsp
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/views/header.jsp
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/views/index.jsp
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/views/insights.jsp
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/views/log.jsp
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/views/recycle.jsp
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/views/reports.jsp
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/views/schedulers.jsp
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/views/settings.jsp
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/views/settlement.jsp
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/views/transaction_detail.jsp
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/views/transactions.jsp
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/views/trends.jsp
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/views/txn_modals.jsp
+ create mode 100644 expense-manager/target/expense-manager/WEB-INF/web.xml
+ create mode 100644 expense-manager/target/expense-manager/css/main.css
+ create mode 100644 expense-manager/target/expense-manager/index.jsp
+ create mode 100644 expense-manager/target/expense-manager/js/app.js
+ create mode 100644 expense-manager/target/maven-archiver/pom.properties
+ create mode 100644 expense-manager/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst
+ create mode 100644 expense-manager/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst
+To https://github.com/krishna-tpt/tp_eclipse.git
+   4a4e312..130145e  main -> main
+Branch 'main' set up to track remote branch 'main' from 'origin'.
+[0;32m✓ Push success![0m
+
+[1;33m========================================[0m
+[0;32m  Sync Complete! - 2026-12-03 12:00:26[0m
+[1;33m========================================[0m
+[1;33m========================================[0m
+[1;33m  Git Sync Started - 2026-12-03 15:00:02[0m
+[1;33m========================================[0m
+
+[0;32m[PULL] Remote changes checking...[0m
+[0;32m✓ Already up to date. No need Pull.[0m
+
+[0;32m[PUSH] Checking Local changes...[0m
