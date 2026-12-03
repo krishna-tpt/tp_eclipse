@@ -20,25 +20,26 @@ public class AppContextListener implements ServletContextListener {
 	public void contextInitialized(ServletContextEvent sce) {
 
 		context = sce.getServletContext();
-		String url = sce.getServletContext().getInitParameter("DB_URL");
-		String user = sce.getServletContext().getInitParameter("DB_USER");
-		String pass = sce.getServletContext().getInitParameter("DB_PASSWORD");
+		String url  = getConfig(sce, "DB_URL");
+		String user = getConfig(sce, "DB_USER");
+		String pass = getConfig(sce, "DB_PASSWORD");
+
+		log.info("DB_URL = {}", url);          
 		log.info("DB Start to Connect...");
-		try {
-			Class.forName("org.postgresql.Driver");
-			DBConnection.init(url, user, pass);
-			log.info("Expense Manager started — DB connected");
 
-		} catch (Exception e) {
-			log.error("DB init failed: {}", e.getMessage(), e);
-		}
+		// Background thread: Tomcat block aagaadhu, port 9000 open aagum
+		new Thread(() -> {
+			try {
+				Class.forName("org.postgresql.Driver");
+				DBConnection.init(url, user, pass);
+				log.info("Expense Manager started — DB connected");
 
-		try {
-			SchedulerEngine.getInstance().start();
-			log.info("SchedulerEngine started");
-		} catch (Exception e) {
-			log.error("SchedulerEngine start failed: {}", e.getMessage(), e);
-		}
+				SchedulerEngine.getInstance().start();
+				log.info("SchedulerEngine started");
+			} catch (Throwable e) {
+				log.error("Startup init failed: {}", e.getMessage(), e);
+			}
+		}, "db-init").start();
 	}
 
 	public static ServletContext getContext() {
@@ -49,5 +50,13 @@ public class AppContextListener implements ServletContextListener {
 	public void contextDestroyed(ServletContextEvent sce) {
 		log.info("DB Shutdown....");
 		DBConnection.shutdown();
+	}
+	
+	private String getConfig(ServletContextEvent sce, String key) {
+		String v = System.getenv(key);
+		if (v == null || v.isEmpty()) {
+			v = sce.getServletContext().getInitParameter(key);
+		}
+		return v;
 	}
 }

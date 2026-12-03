@@ -22,17 +22,15 @@ public class DBConnection {
 	private final String url;
 	private final String user;
 	private final String password;
-	private static final int POOL_SIZE = 10;
+	private static final int POOL_SIZE = 3;
 
 	private DBConnection(String url, String user, String password) throws SQLException {
 		this.url = url;
 		this.user = user;
 		this.password = password;
 		this.pool = new ArrayBlockingQueue<>(POOL_SIZE);
-		for (int i = 0; i < POOL_SIZE; i++) {
-			pool.offer(createConnection());
-		}
-		log.info("DB pool initialised ({} connections) → {}", POOL_SIZE, url);
+		pool.offer(createConnection());   // 1 connection mattum, fail fast
+		log.info("DB connected (pool max {}) → {}", POOL_SIZE, url);
 	}
 
 	public static synchronized void init(String url, String user, String password) throws SQLException {
