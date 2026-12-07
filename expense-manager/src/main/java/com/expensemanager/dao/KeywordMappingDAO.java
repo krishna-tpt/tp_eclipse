@@ -64,7 +64,7 @@ public class KeywordMappingDAO {
 				FROM keyword_mappings k
 				JOIN categories c ON c.id = k.category_id
 				LEFT JOIN sub_categories sc ON sc.sub_categories_id = k.sub_category_id
-				WHERE k.type = ?::txn_type
+				WHERE k.type = ?
 				  AND (k.book_id IS NULL OR k.book_id = ?)
 				  AND ? ILIKE '%' || k.keyword || '%'
 				ORDER BY LENGTH(k.keyword) DESC, (k.book_id IS NOT NULL) DESC
