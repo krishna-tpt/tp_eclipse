@@ -1,0 +1,28 @@
+server:
+  port: ${PORT:8080}
+spring:
+  application:
+    name: erp-system
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://aws-0-ap-south-1.pooler.supabase.com/erp}
+    username: ${DB_USER:postgres.tjelyqrlxwrszpqtkird}
+    password: ${DB_PASSWORD:KrishnaAdmin@#15848}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  jackson:
+    default-property-inclusion: non_null
+app:
+  jwt-secret: ${JWT_SECRET:local-development-secret-change-me-please-32chars}
+  token-minutes: 240
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
