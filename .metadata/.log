@@ -2905,3 +2905,6 @@ Contains: Missing org.webjars:swagger-ui:jar:javadoc:5.18.2
 !MESSAGE Could not resolve artifact org.webjars:swagger-ui:jar:javadoc:5.18.2
 !SUBENTRY 2 org.eclipse.m2e.core 4 0 2026-12-09 10:49:06.835
 !MESSAGE Missing org.webjars:swagger-ui:jar:javadoc:5.18.2
+
+!ENTRY org.springframework.tooling.boot.ls 1 0 2026-12-09 13:40:10.554
+!MESSAGE DelegatingStreamConnectionProvider - Stopping Boot LS

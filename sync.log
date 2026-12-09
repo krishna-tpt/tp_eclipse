@@ -17752,3 +17752,139 @@ Branch 'main' set up to track remote branch 'main' from 'origin'.
 [0;32m✓ Already up to date. No need Pull.[0m
 
 [0;32m[PUSH] Checking Local changes...[0m
+[1;33mChanges available. Will Commit & Push...[0m
+[main a8d8f78] Auto sync - 2026-12-09 12:00:03
+ 146 files changed, 7432 insertions(+), 3404 deletions(-)
+ rewrite .metadata/.plugins/org.eclipse.jdt.core/externalFilesCache (95%)
+ rewrite .metadata/.plugins/org.eclipse.jdt.core/externalLibsTimeStamps (98%)
+ rewrite .metadata/.plugins/org.eclipse.jdt.core/nonChainingJarsCache (100%)
+ rewrite .metadata/.plugins/org.eclipse.m2e.core/workspaceState.ser (93%)
+ rewrite .metadata/.plugins/org.eclipse.wildwebdeveloper.xml/system-catalog.xml (80%)
+ rename {Junit/junittest => CurrencyExchange}/target/classes/.gitignore (100%)
+ create mode 100644 Junit/junittest/target/classes/META-INF/MANIFEST.MF
+ create mode 100644 Junit/junittest/target/classes/META-INF/maven/com./junittest/pom.properties
+ create mode 100644 Junit/junittest/target/classes/META-INF/maven/com./junittest/pom.xml
+ rename {demo => ReadExcel/ReadExcel}/target/classes/.gitignore (100%)
+ create mode 100644 demo/target/classes/META-INF/MANIFEST.MF
+ create mode 100644 demo/target/classes/META-INF/maven/com.jwt/demo/pom.properties
+ create mode 100644 demo/target/classes/META-INF/maven/com.jwt/demo/pom.xml
+ create mode 100644 erp-system/.classpath
+ create mode 100644 erp-system/.gitignore
+ create mode 100644 erp-system/.project
+ create mode 100644 erp-system/.settings/org.eclipse.core.resources.prefs
+ create mode 100644 erp-system/.settings/org.eclipse.jdt.core.prefs
+ create mode 100644 erp-system/.settings/org.eclipse.m2e.core.prefs
+ create mode 100644 erp-system/.settings/org.springframework.ide.eclipse.prefs
+ create mode 100644 erp-system/README.md
+ create mode 100644 erp-system/docker-compose.yml
+ create mode 100644 erp-system/pom.xml
+ create mode 100644 erp-system/src/main/java/com/erp/ErpApplication.java
+ create mode 100644 erp-system/src/main/java/com/erp/config/AdminBootstrap.java
+ create mode 100644 erp-system/src/main/java/com/erp/inventory/InventoryController.java
+ create mode 100644 erp-system/src/main/java/com/erp/master/MasterController.java
+ create mode 100644 erp-system/src/main/java/com/erp/payment/PaymentController.java
+ create mode 100644 erp-system/src/main/java/com/erp/purchase/PurchaseController.java
+ create mode 100644 erp-system/src/main/java/com/erp/reports/ReportController.java
+ create mode 100644 erp-system/src/main/java/com/erp/sales/SalesController.java
+ create mode 100644 erp-system/src/main/java/com/erp/security/AuthController.java
+ create mode 100644 erp-system/src/main/java/com/erp/security/SecurityConfig.java
+ create mode 100644 erp-system/src/main/resources/application.yml
+ create mode 100644 erp-system/src/main/resources/db/migration/V1__erp_core.sql
+ rewrite expense-manager/target/classes/com/expensemanager/dao/AuditLogDAO.class (87%)
+ rewrite expense-manager/target/classes/com/expensemanager/dao/BackupDAO.class (96%)
+ rewrite expense-manager/target/classes/com/expensemanager/dao/BudgetDAO.class (81%)
+ rewrite expense-manager/target/classes/com/expensemanager/dao/BudgetTemplateDAO.class (96%)
+ rewrite expense-manager/target/classes/com/expensemanager/dao/CashBookDAO.class (91%)
+ rewrite expense-manager/target/classes/com/expensemanager/dao/CategoryDAO.class (97%)
+ rewrite expense-manager/target/classes/com/expensemanager/dao/ColumnDefinitionDAO.class (95%)
+ rewrite expense-manager/target/classes/com/expensemanager/dao/KeywordMappingDAO.class (88%)
+ rewrite expense-manager/target/classes/com/expensemanager/dao/PaymentTypeDAO.class (99%)
+ rewrite expense-manager/target/classes/com/expensemanager/dao/ReceiptDAO.class (93%)
+ rewrite expense-manager/target/classes/com/expensemanager/dao/RecycleBinDAO.class (95%)
+ rewrite expense-manager/target/classes/com/expensemanager/dao/SchedulerDAO.class (91%)
+ rewrite expense-manager/target/classes/com/expensemanager/dao/SettlementLinkDAO.class (97%)
+ rewrite expense-manager/target/classes/com/expensemanager/dao/SubCategoryDAO.class (100%)
+ rewrite expense-manager/target/classes/com/expensemanager/dao/TransactionDAO$BuildResult.class (93%)
+ rewrite expense-manager/target/classes/com/expensemanager/dao/TransactionDAO.class (87%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/AuditLog.class (98%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/BackupMetadata$BackupMode.class (100%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/BackupMetadata$BackupStatus.class (100%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/BackupMetadata$BackupType.class (98%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/BackupMetadata.class (95%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/Budget.class (98%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/BudgetCategory.class (97%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/CashBook.class (97%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/Category.class (93%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/ColumnDefinition.class (91%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/DayGroup.class (95%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/KeywordMapping.class (100%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/PaymentType.class (98%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/Receipt.class (93%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/SchedulerConfig.class (91%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/SchedulerLog.class (90%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/SettlementLink.class (100%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/SubCategory.class (100%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/Transaction$Type.class (99%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/Transaction.class (98%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/TransactionFilter.class (92%)
+ rewrite expense-manager/target/classes/com/expensemanager/model/WorkDriveFile.class (96%)
+ rewrite expense-manager/target/classes/com/expensemanager/service/BackupScheduler.class (86%)
+ rewrite expense-manager/target/classes/com/expensemanager/service/BackupService.class (95%)
+ rewrite expense-manager/target/classes/com/expensemanager/service/ExportService$PageFooter.class (85%)
+ rewrite expense-manager/target/classes/com/expensemanager/service/ExportService.class (95%)
+ rewrite expense-manager/target/classes/com/expensemanager/service/FilesApiService$DownloadResult.class (100%)
+ rewrite expense-manager/target/classes/com/expensemanager/service/FilesApiService.class (94%)
+ rewrite expense-manager/target/classes/com/expensemanager/service/GmailService$1.class (86%)
+ rewrite expense-manager/target/classes/com/expensemanager/service/GmailService.class (86%)
+ rewrite expense-manager/target/classes/com/expensemanager/service/NeonSyncService$SyncResult.class (94%)
+ rewrite expense-manager/target/classes/com/expensemanager/service/NeonSyncService$TableResult.class (100%)
+ rewrite expense-manager/target/classes/com/expensemanager/service/NeonSyncService.class (96%)
+ rewrite expense-manager/target/classes/com/expensemanager/service/SchedulerEngine.class (93%)
+ rewrite expense-manager/target/classes/com/expensemanager/service/ZohoTokenService.class (95%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/AuditLogServlet.class (95%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/BackupServlet.class (93%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/BudgetServlet.class (94%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/BudgetTemplateServlet.class (91%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/CalendarServlet.class (93%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/CashBookServlet.class (94%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/CategoryServlet.class (89%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/ColumnServlet.class (88%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/EditTransactionServlet.class (94%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/ExportServlet.class (91%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/FoodTrackerServlet.class (92%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/HomeServlet.class (93%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/InsightsServlet.class (91%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/KeywordSuggestServlet.class (94%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/LogServlet$CapturePrintStream.class (91%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/LogServlet$InMemoryAppender.class (92%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/LogServlet.class (91%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/ReceiptServlet.class (91%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/RecycleBinServlet.class (87%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/ReportServlet.class (96%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/SchedulerServlet.class (88%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/SettingsServlet.class (95%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/SettlementServlet.class (95%)
+ rewrite expense-manager/target/classes/com/expensemanager/servlet/TransactionServlet.class (90%)
+ rewrite expense-manager/target/classes/com/expensemanager/util/AppContextListener.class (90%)
+ rewrite expense-manager/target/classes/com/expensemanager/util/BookFilter.class (89%)
+ rewrite expense-manager/target/classes/com/expensemanager/util/DBConnection.class (91%)
+ delete mode 100644 log-search-swing/target/classes/.gitignore
+ create mode 100644 log-search-swing/target/classes/META-INF/MANIFEST.MF
+ create mode 100644 log-search-swing/target/classes/META-INF/maven/com.example/log-search-swing/pom.properties
+ create mode 100644 log-search-swing/target/classes/META-INF/maven/com.example/log-search-swing/pom.xml
+To https://github.com/krishna-tpt/tp_eclipse.git
+   a4b0757..a8d8f78  main -> main
+Branch 'main' set up to track remote branch 'main' from 'origin'.
+[0;32m✓ Push success![0m
+
+[1;33m========================================[0m
+[0;32m  Sync Complete! - 2026-12-09 12:00:14[0m
+[1;33m========================================[0m
+[1;33m========================================[0m
+[1;33m  Git Sync Started - 2026-12-09 15:00:01[0m
+[1;33m========================================[0m
+
+[0;32m[PULL] Remote changes checking...[0m
+[0;32m✓ Already up to date. No need Pull.[0m
+
+[0;32m[PUSH] Checking Local changes...[0m
