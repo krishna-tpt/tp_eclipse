@@ -3,4 +3,5 @@ comment_stylePreferences=NONE
 comment_text=false
 eclipse.preferences.version=1
 isOccurrenceGoToNextNavigationTarget=true
+lineNumberRuler=true
 occurrenceIndicationColor=143,240,164
