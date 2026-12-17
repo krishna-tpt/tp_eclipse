@@ -1,0 +1,12 @@
+# Used by the Testcontainers integration tests (*IT). Datasource comes from the throw-away PostgreSQL container.
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate      # proves the Flyway schema matches every JPA entity
+app:
+  jwt:
+    secret: integration-test-secret-key-with-at-least-32-characters
+logging:
+  level:
+    root: WARN
+    com.erp: INFO

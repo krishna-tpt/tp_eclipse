@@ -1,0 +1,41 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: erp
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/Compiere_Testing}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    # Database created by an older build with ddl-auto=update (tables but no flyway history)? => adopt it as V1.
+    baseline-on-migrate: true
+    baseline-version: 1
+    # the optional 'sample' profile adds V1000; running later without it must still start
+    ignore-migration-patterns: "*:future"
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: ${DDL_AUTO:validate}   # schema is owned by Flyway; Hibernate only validates it
+    properties:
+      hibernate:
+        default_batch_fetch_size: 50
+        jdbc.batch_size: 50
+    show-sql: false
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-this-secret-key-to-a-long-random-string-min-32-chars}
+    expiration-minutes: 480
+  cors:
+    allowed-origins: http://localhost:3000,http://localhost:5173
+  seed:
+    admin-username: admin
+    admin-password: Admin@123
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

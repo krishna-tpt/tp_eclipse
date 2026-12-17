@@ -1,0 +1,6 @@
+# Adds demo data (suppliers, customers, products, opening stock, one demo user per role - password Demo@1234).
+#   mvn spring-boot:run -Dspring-boot.run.profiles=sample
+# DEVELOPMENT / DEMO ONLY. Never enable this profile in production.
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/sample
