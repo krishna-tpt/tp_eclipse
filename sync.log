@@ -18404,3 +18404,197 @@ Branch 'main' set up to track remote branch 'main' from 'origin'.
 [0;32m✓ Already up to date. No need Pull.[0m
 
 [0;32m[PUSH] Checking Local changes...[0m
+[1;33mChanges available. Will Commit & Push...[0m
+[main bb90c99] Auto sync - 2026-12-17 12:00:02
+ 195 files changed, 14198 insertions(+), 3080 deletions(-)
+ rewrite .metadata/.plugins/org.eclipse.jdt.core/externalLibsTimeStamps (97%)
+ rewrite .metadata/.plugins/org.eclipse.m2e.core/workspaceState.ser (94%)
+ rewrite .metadata/.plugins/org.eclipse.m2e.jdt/moviedb.container (84%)
+ rewrite .metadata/.plugins/org.eclipse.wst.xml.core/system_catalog.xml (81%)
+ delete mode 100644 CurrencyExchange/target/classes/.gitignore
+ create mode 100644 CurrencyExchange/target/classes/META-INF/MANIFEST.MF
+ create mode 100644 CurrencyExchange/target/classes/META-INF/maven/com.currencyrate/CurrencyExchange/pom.properties
+ create mode 100644 CurrencyExchange/target/classes/META-INF/maven/com.currencyrate/CurrencyExchange/pom.xml
+ delete mode 100644 ReadExcel/ReadExcel/target/classes/.gitignore
+ create mode 100644 ReadExcel/ReadExcel/target/classes/META-INF/MANIFEST.MF
+ create mode 100644 ReadExcel/ReadExcel/target/classes/META-INF/maven/com/ReadExcel/pom.properties
+ create mode 100644 ReadExcel/ReadExcel/target/classes/META-INF/maven/com/ReadExcel/pom.xml
+ create mode 100644 erp/.classpath
+ create mode 100644 erp/.factorypath
+ create mode 100644 erp/.github/workflows/ci.yml
+ create mode 100644 erp/.gitignore
+ create mode 100644 erp/.project
+ create mode 100644 erp/.settings/org.eclipse.core.resources.prefs
+ create mode 100644 erp/.settings/org.eclipse.jdt.apt.core.prefs
+ create mode 100644 erp/.settings/org.eclipse.jdt.core.prefs
+ create mode 100644 erp/.settings/org.eclipse.m2e.core.prefs
+ create mode 100644 erp/.settings/org.springframework.ide.eclipse.prefs
+ create mode 100644 erp/README.md
+ create mode 100644 erp/database/01_create_database.sql
+ create mode 100644 erp/docker-compose.yml
+ create mode 100644 erp/pom.xml
+ create mode 100644 erp/src/main/java/com/erp/ErpApplication.java
+ create mode 100644 erp/src/main/java/com/erp/audit/AuditController.java
+ create mode 100644 erp/src/main/java/com/erp/audit/AuditLog.java
+ create mode 100644 erp/src/main/java/com/erp/audit/AuditLogRepository.java
+ create mode 100644 erp/src/main/java/com/erp/audit/AuditService.java
+ create mode 100644 erp/src/main/java/com/erp/auth/AuthController.java
+ create mode 100644 erp/src/main/java/com/erp/auth/UserController.java
+ create mode 100644 erp/src/main/java/com/erp/common/Activatable.java
+ create mode 100644 erp/src/main/java/com/erp/common/BaseEntity.java
+ create mode 100644 erp/src/main/java/com/erp/common/BusinessException.java
+ create mode 100644 erp/src/main/java/com/erp/common/CurrentUser.java
+ create mode 100644 erp/src/main/java/com/erp/common/Doc.java
+ create mode 100644 erp/src/main/java/com/erp/common/DocSequence.java
+ create mode 100644 erp/src/main/java/com/erp/common/DocumentNumberService.java
+ create mode 100644 erp/src/main/java/com/erp/common/GlobalExceptionHandler.java
+ create mode 100644 erp/src/main/java/com/erp/common/IdName.java
+ create mode 100644 erp/src/main/java/com/erp/common/LineDto.java
+ create mode 100644 erp/src/main/java/com/erp/common/LineFactory.java
+ create mode 100644 erp/src/main/java/com/erp/common/LineRequest.java
+ create mode 100644 erp/src/main/java/com/erp/common/NotFoundException.java
+ create mode 100644 erp/src/main/java/com/erp/common/PaymentMethod.java
+ create mode 100644 erp/src/main/java/com/erp/common/PricedDoc.java
+ create mode 100644 erp/src/main/java/com/erp/common/PricedLine.java
+ create mode 100644 erp/src/main/java/com/erp/common/Pricing.java
+ create mode 100644 erp/src/main/java/com/erp/common/ReturnLine.java
+ create mode 100644 erp/src/main/java/com/erp/common/ReturnLineDto.java
+ create mode 100644 erp/src/main/java/com/erp/common/ReturnLineRequest.java
+ create mode 100644 erp/src/main/java/com/erp/config/DataSeeder.java
+ create mode 100644 erp/src/main/java/com/erp/config/JpaAuditingConfig.java
+ create mode 100644 erp/src/main/java/com/erp/config/OpenApiConfig.java
+ create mode 100644 erp/src/main/java/com/erp/dashboard/DashboardController.java
+ create mode 100644 erp/src/main/java/com/erp/dashboard/DashboardService.java
+ create mode 100644 erp/src/main/java/com/erp/inventory/InventoryController.java
+ create mode 100644 erp/src/main/java/com/erp/inventory/InventoryDtos.java
+ create mode 100644 erp/src/main/java/com/erp/inventory/InventoryService.java
+ create mode 100644 erp/src/main/java/com/erp/inventory/InventoryStock.java
+ create mode 100644 erp/src/main/java/com/erp/inventory/InventoryStockRepository.java
+ create mode 100644 erp/src/main/java/com/erp/inventory/MovementType.java
+ create mode 100644 erp/src/main/java/com/erp/inventory/StockAdjustment.java
+ create mode 100644 erp/src/main/java/com/erp/inventory/StockAdjustmentRepository.java
+ create mode 100644 erp/src/main/java/com/erp/inventory/StockBatch.java
+ create mode 100644 erp/src/main/java/com/erp/inventory/StockBatchRepository.java
+ create mode 100644 erp/src/main/java/com/erp/inventory/StockMovement.java
+ create mode 100644 erp/src/main/java/com/erp/inventory/StockMovementRepository.java
+ create mode 100644 erp/src/main/java/com/erp/inventory/StockOperationsService.java
+ create mode 100644 erp/src/main/java/com/erp/inventory/StockQueryService.java
+ create mode 100644 erp/src/main/java/com/erp/inventory/StockTransfer.java
+ create mode 100644 erp/src/main/java/com/erp/inventory/StockTransferRepository.java
+ create mode 100644 erp/src/main/java/com/erp/master/Brand.java
+ create mode 100644 erp/src/main/java/com/erp/master/BrandRepository.java
+ create mode 100644 erp/src/main/java/com/erp/master/Category.java
+ create mode 100644 erp/src/main/java/com/erp/master/CategoryRepository.java
+ create mode 100644 erp/src/main/java/com/erp/master/CompanySettings.java
+ create mode 100644 erp/src/main/java/com/erp/master/CompanySettingsController.java
+ create mode 100644 erp/src/main/java/com/erp/master/CompanySettingsRepository.java
+ create mode 100644 erp/src/main/java/com/erp/master/Customer.java
+ create mode 100644 erp/src/main/java/com/erp/master/CustomerRepository.java
+ create mode 100644 erp/src/main/java/com/erp/master/MasterController.java
+ create mode 100644 erp/src/main/java/com/erp/master/MasterControllers.java
+ create mode 100644 erp/src/main/java/com/erp/master/MasterLookup.java
+ create mode 100644 erp/src/main/java/com/erp/master/Product.java
+ create mode 100644 erp/src/main/java/com/erp/master/ProductController.java
+ create mode 100644 erp/src/main/java/com/erp/master/ProductRepository.java
+ create mode 100644 erp/src/main/java/com/erp/master/Supplier.java
+ create mode 100644 erp/src/main/java/com/erp/master/SupplierRepository.java
+ create mode 100644 erp/src/main/java/com/erp/master/TaxRate.java
+ create mode 100644 erp/src/main/java/com/erp/master/TaxRateRepository.java
+ create mode 100644 erp/src/main/java/com/erp/master/Unit.java
+ create mode 100644 erp/src/main/java/com/erp/master/UnitRepository.java
+ create mode 100644 erp/src/main/java/com/erp/master/Warehouse.java
+ create mode 100644 erp/src/main/java/com/erp/master/WarehouseRepository.java
+ create mode 100644 erp/src/main/java/com/erp/notification/Notification.java
+ create mode 100644 erp/src/main/java/com/erp/notification/NotificationController.java
+ create mode 100644 erp/src/main/java/com/erp/notification/NotificationRepository.java
+ create mode 100644 erp/src/main/java/com/erp/notification/NotificationService.java
+ create mode 100644 erp/src/main/java/com/erp/payment/CustomerPayment.java
+ create mode 100644 erp/src/main/java/com/erp/payment/CustomerPaymentRepository.java
+ create mode 100644 erp/src/main/java/com/erp/payment/PaymentController.java
+ create mode 100644 erp/src/main/java/com/erp/payment/PaymentDtos.java
+ create mode 100644 erp/src/main/java/com/erp/payment/PaymentService.java
+ create mode 100644 erp/src/main/java/com/erp/payment/SupplierPayment.java
+ create mode 100644 erp/src/main/java/com/erp/payment/SupplierPaymentRepository.java
+ create mode 100644 erp/src/main/java/com/erp/purchase/GoodsReceipt.java
+ create mode 100644 erp/src/main/java/com/erp/purchase/GoodsReceiptRepository.java
+ create mode 100644 erp/src/main/java/com/erp/purchase/PurchaseController.java
+ create mode 100644 erp/src/main/java/com/erp/purchase/PurchaseDtos.java
+ create mode 100644 erp/src/main/java/com/erp/purchase/PurchaseInvoice.java
+ create mode 100644 erp/src/main/java/com/erp/purchase/PurchaseInvoiceRepository.java
+ create mode 100644 erp/src/main/java/com/erp/purchase/PurchaseOrder.java
+ create mode 100644 erp/src/main/java/com/erp/purchase/PurchaseOrderRepository.java
+ create mode 100644 erp/src/main/java/com/erp/purchase/PurchaseQuotation.java
+ create mode 100644 erp/src/main/java/com/erp/purchase/PurchaseQuotationRepository.java
+ create mode 100644 erp/src/main/java/com/erp/purchase/PurchaseRequisition.java
+ create mode 100644 erp/src/main/java/com/erp/purchase/PurchaseRequisitionRepository.java
+ create mode 100644 erp/src/main/java/com/erp/purchase/PurchaseReturn.java
+ create mode 100644 erp/src/main/java/com/erp/purchase/PurchaseReturnRepository.java
+ create mode 100644 erp/src/main/java/com/erp/purchase/PurchaseService.java
+ create mode 100644 erp/src/main/java/com/erp/purchase/Rfq.java
+ create mode 100644 erp/src/main/java/com/erp/purchase/RfqRepository.java
+ create mode 100644 erp/src/main/java/com/erp/report/ReportController.java
+ create mode 100644 erp/src/main/java/com/erp/report/ReportDtos.java
+ create mode 100644 erp/src/main/java/com/erp/report/ReportService.java
+ create mode 100644 erp/src/main/java/com/erp/sales/Delivery.java
+ create mode 100644 erp/src/main/java/com/erp/sales/DeliveryRepository.java
+ create mode 100644 erp/src/main/java/com/erp/sales/SalesController.java
+ create mode 100644 erp/src/main/java/com/erp/sales/SalesDtos.java
+ create mode 100644 erp/src/main/java/com/erp/sales/SalesInvoice.java
+ create mode 100644 erp/src/main/java/com/erp/sales/SalesInvoiceRepository.java
+ create mode 100644 erp/src/main/java/com/erp/sales/SalesOrder.java
+ create mode 100644 erp/src/main/java/com/erp/sales/SalesOrderRepository.java
+ create mode 100644 erp/src/main/java/com/erp/sales/SalesQuotation.java
+ create mode 100644 erp/src/main/java/com/erp/sales/SalesQuotationRepository.java
+ create mode 100644 erp/src/main/java/com/erp/sales/SalesReturn.java
+ create mode 100644 erp/src/main/java/com/erp/sales/SalesReturnRepository.java
+ create mode 100644 erp/src/main/java/com/erp/sales/SalesService.java
+ create mode 100644 erp/src/main/java/com/erp/security/AppUser.java
+ create mode 100644 erp/src/main/java/com/erp/security/AppUserRepository.java
+ create mode 100644 erp/src/main/java/com/erp/security/CustomUserDetailsService.java
+ create mode 100644 erp/src/main/java/com/erp/security/JwtAuthFilter.java
+ create mode 100644 erp/src/main/java/com/erp/security/JwtService.java
+ create mode 100644 erp/src/main/java/com/erp/security/Perm.java
+ create mode 100644 erp/src/main/java/com/erp/security/Role.java
+ create mode 100644 erp/src/main/java/com/erp/security/SecurityBeans.java
+ create mode 100644 erp/src/main/java/com/erp/security/SecurityConfig.java
+ create mode 100644 erp/src/main/resources/application-sample.yml
+ create mode 100644 erp/src/main/resources/application-schema-export.yml
+ create mode 100644 erp/src/main/resources/application.yml
+ create mode 100644 erp/src/main/resources/db/migration/V1__init_schema.sql
+ create mode 100644 erp/src/main/resources/db/migration/V2__reference_data.sql
+ create mode 100644 erp/src/main/resources/db/sample/V1000__sample_data.sql
+ create mode 100644 erp/src/main/resources/static/core.js
+ create mode 100644 erp/src/main/resources/static/index.html
+ create mode 100644 erp/src/main/resources/static/pages.js
+ create mode 100644 erp/src/main/resources/static/styles.css
+ create mode 100644 erp/src/test/java/com/erp/DatabaseAndMigrationIT.java
+ create mode 100644 erp/src/test/java/com/erp/PricingTest.java
+ create mode 100644 erp/src/test/java/com/erp/PurchaseToSalesFlowIT.java
+ create mode 100644 erp/src/test/java/com/erp/SampleDataIT.java
+ create mode 100644 erp/src/test/java/com/erp/SecurityIT.java
+ create mode 100644 erp/src/test/java/com/erp/StockConcurrencyIT.java
+ create mode 100644 erp/src/test/java/com/erp/support/AbstractIntegrationTest.java
+ create mode 100644 erp/src/test/java/com/erp/support/Api.java
+ create mode 100644 erp/src/test/resources/application-test.yml
+ create mode 100644 erp/tools/verify_schema.py
+ delete mode 100644 workdrive-organizer/workdrive-organizer/target/m2e-wtp/web-resources/.gitignore
+ create mode 100644 workdrive-organizer/workdrive-organizer/target/m2e-wtp/web-resources/META-INF/MANIFEST.MF
+ create mode 100644 workdrive-organizer/workdrive-organizer/target/m2e-wtp/web-resources/META-INF/maven/com.workdrive/workdrive-organizer/pom.properties
+ create mode 100644 workdrive-organizer/workdrive-organizer/target/m2e-wtp/web-resources/META-INF/maven/com.workdrive/workdrive-organizer/pom.xml
+ delete mode 100644 workdrive-organizer2/target/m2e-wtp/web-resources/.gitignore
+To https://github.com/krishna-tpt/tp_eclipse.git
+   d932d8c..bb90c99  main -> main
+Branch 'main' set up to track remote branch 'main' from 'origin'.
+[0;32m✓ Push success![0m
+
+[1;33m========================================[0m
+[0;32m  Sync Complete! - 2026-12-17 12:00:10[0m
+[1;33m========================================[0m
+[1;33m========================================[0m
+[1;33m  Git Sync Started - 2026-12-17 15:00:01[0m
+[1;33m========================================[0m
+
+[0;32m[PULL] Remote changes checking...[0m
+[0;32m✓ Already up to date. No need Pull.[0m
+
+[0;32m[PUSH] Checking Local changes...[0m

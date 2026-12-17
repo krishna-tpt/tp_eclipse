@@ -103,6 +103,7 @@
 	</section>
 	<section name="MavenProjectImportWizardPage">
 		<list key="rootDirectory">
+			<item value="/home/dev021/eclipse/erp"/>
 			<item value="/home/dev021/eclipse/erp-system"/>
 		</list>
 		<list key="projectNameTemplate">
