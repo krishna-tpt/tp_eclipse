@@ -785,7 +785,7 @@
       <tags>categoryTag:Help</tags>
     </sharedElements>
     <sharedElements xsi:type="advanced:Area" xmi:id="_arDs3O4gEfG1G65WSwnNaA" elementId="org.eclipse.ui.editorss" selectedElement="_arDs3e4gEfG1G65WSwnNaA">
-      <children xsi:type="basic:PartStack" xmi:id="_arDs3e4gEfG1G65WSwnNaA" elementId="PartStack@dd77e0d" selectedElement="_JBaGMPrVEfGYrrxQXSz7qg">
+      <children xsi:type="basic:PartStack" xmi:id="_arDs3e4gEfG1G65WSwnNaA" elementId="PartStack@dd77e0d" selectedElement="_b16nsPrNEfGYrrxQXSz7qg">
         <tags>EditorStack</tags>
         <tags>org.eclipse.e4.primaryDataStack</tags>
         <tags>active</tags>
@@ -794,12 +794,6 @@
           <tags>Editor</tags>
           <tags>removeOnHide</tags>
           <tags>org.eclipse.mylyn.wikitext.ui.editor.markupEditor</tags>
-        </children>
-        <children xsi:type="basic:Part" xmi:id="_JBaGMPrVEfGYrrxQXSz7qg" elementId="org.eclipse.e4.ui.compatibility.editor" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor" label="erp/pom.xml" iconURI="platform:/plugin/org.eclipse.m2e.editor/icons/editor-pom.gif" closeable="true">
-          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xA;&lt;editor id=&quot;org.eclipse.m2e.editor.MavenPomEditor&quot; name=&quot;pom.xml&quot; partName=&quot;erp/pom.xml&quot; title=&quot;erp/pom.xml&quot; tooltip=&quot;erp/pom.xml&quot;>&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/erp/pom.xml&quot;/>&#xA;&lt;/editor>"/>
-          <tags>Editor</tags>
-          <tags>removeOnHide</tags>
-          <tags>org.eclipse.m2e.editor.MavenPomEditor</tags>
           <tags>active</tags>
           <tags>activeOnClose</tags>
         </children>
@@ -1299,7 +1293,7 @@
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_arDune4gEfG1G65WSwnNaA" elementId="org.eclipse.ui.workbench.file">
         <tags>Draggable</tags>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_ZPeJ4PrNEfGYrrxQXSz7qg" elementId="print" visible="false" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/print_edit.png" tooltip="Print" command="_arE9w-4gEfG1G65WSwnNaA"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_Ar-n4P3sEfGHq6LtMZOwgg" elementId="print" visible="false" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/print_edit.png" tooltip="Print" command="_arE9w-4gEfG1G65WSwnNaA"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_arDuqu4gEfG1G65WSwnNaA" elementId="group.edit" toBeRendered="false">
         <tags>toolbarSeparator</tags>
@@ -1307,8 +1301,8 @@
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_arDurO4gEfG1G65WSwnNaA" elementId="org.eclipse.ui.workbench.edit">
         <tags>Draggable</tags>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_ZPew8frNEfGYrrxQXSz7qg" elementId="undo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/undo_edit.png" tooltip="Undo" command="_arE7pu4gEfG1G65WSwnNaA"/>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_ZPfYAPrNEfGYrrxQXSz7qg" elementId="redo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/redo_edit.png" tooltip="Redo" enabled="false" command="_arE8UO4gEfG1G65WSwnNaA"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_Ar_2AP3sEfGHq6LtMZOwgg" elementId="undo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/undo_edit.png" tooltip="Undo" enabled="false" command="_arE7pu4gEfG1G65WSwnNaA"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_Ar_2Af3sEfGHq6LtMZOwgg" elementId="redo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/redo_edit.png" tooltip="Redo" enabled="false" command="_arE8UO4gEfG1G65WSwnNaA"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_arDusO4gEfG1G65WSwnNaA" elementId="additions" toBeRendered="false">
         <tags>toolbarSeparator</tags>
@@ -1326,7 +1320,7 @@
       <children xsi:type="menu:ToolBar" xmi:id="_arDu3O4gEfG1G65WSwnNaA" elementId="org.eclipse.search.searchActionSet">
         <tags>Draggable</tags>
       </children>
-      <children xsi:type="menu:ToolBar" xmi:id="_arDu4e4gEfG1G65WSwnNaA" elementId="org.eclipse.ui.edit.text.actionSet.presentation" visible="false">
+      <children xsi:type="menu:ToolBar" xmi:id="_arDu4e4gEfG1G65WSwnNaA" elementId="org.eclipse.ui.edit.text.actionSet.presentation">
         <tags>Draggable</tags>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_arDu7O4gEfG1G65WSwnNaA" elementId="org.eclipse.wst.server.ui.internal.webbrowser.actionSet">
@@ -1341,7 +1335,7 @@
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_arDu8O4gEfG1G65WSwnNaA" elementId="org.eclipse.ui.workbench.navigate">
         <tags>Draggable</tags>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_ZPf_EPrNEfGYrrxQXSz7qg" elementId="org.eclipse.ui.window.pinEditor" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/pin_editor.png" tooltip="Pin Editor" type="Check" command="_arE9Zu4gEfG1G65WSwnNaA"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_AsBEIP3sEfGHq6LtMZOwgg" elementId="org.eclipse.ui.window.pinEditor" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/pin_editor.png" tooltip="Pin Editor" type="Check" command="_arE9Zu4gEfG1G65WSwnNaA"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_arDu_u4gEfG1G65WSwnNaA" elementId="group.editor" toBeRendered="false">
         <tags>toolbarSeparator</tags>
