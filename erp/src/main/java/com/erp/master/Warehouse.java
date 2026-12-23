@@ -12,10 +12,12 @@ import lombok.Setter;
 @Getter
 @Setter
 public class Warehouse extends BaseEntity implements Activatable {
-    @NotBlank @Column(nullable = false, unique = true, length = 50)
-    private String code;
-    @NotBlank @Column(nullable = false)
-    private String name;
-    private String address;
-    private boolean active = true;
+	@NotBlank
+	@Column(nullable = false, unique = true, length = 50)
+	private String code;
+	@NotBlank
+	@Column(nullable = false)
+	private String name;
+	private String address;
+	private boolean active = true;
 }
