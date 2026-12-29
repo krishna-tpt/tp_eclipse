@@ -388,8 +388,8 @@ table.sheet .dtpick {
 				</div>
 			</div>
 			<div>
-				<label for="hours">Hours (H.MM)</label> <input type="text"
-					id="hours" inputmode="decimal" placeholder="2.30"
+				<label for="hours">Hours (type decimal, shown as H.MM)</label> <input
+					type="text" id="hours" inputmode="decimal" placeholder="0.25"
 					autocomplete="off">
 				<div class="hint" id="hoursHint"></div>
 			</div>
@@ -423,9 +423,9 @@ table.sheet .dtpick {
 			<button type="button" class="refresh" id="copyBtn">Copy</button>
 		</h3>
 		<div class="muted">Click any cell to edit it (project cannot be
-			changed). Click the Date cell to pick another date from the calendar,
-			the entry then moves to that date. A Save button appears when
-			something is changed.</div>
+			changed). Type hours as decimal (0.25 becomes 0.15, 0.5 becomes
+			0.30). Click the Date cell to pick another date, the entry then moves
+			to that date. A Save button appears when something is changed.</div>
 		<div class="hint" id="editMsg"></div>
 		<div id="tableWrap">
 			<div class="muted">Loading...</div>
@@ -444,6 +444,9 @@ const $ = id => document.getElementById(id);
 // Defaults preselected on page load (you can change them in the dropdowns)
 const DEFAULT_PROJECT_ID = "27";    // Michelin Camso Support
 const DEFAULT_ACTIVITY_ID = "29";   // Implementation
+
+// true adds the hours after each copied line, example: 1. Description (2.30 Hrs)
+const COPY_WITH_HOURS = false;
 
 let activitiesCache = [];   // activity list, reused by the table rows
 let lastRows = [];          // timesheet rows of the loaded date (the saved values)
@@ -533,7 +536,7 @@ function openCalendar(input) {
   try { input.showPicker(); } catch (err) { input.click(); }
 }
 
-// ---------- ONE time format everywhere: H.MM (8.30 = 8 hours 30 minutes) ----------
+// ---------- HOURS: type DECIMAL hours (0.25 = 15 min), everything is shown as H.MM (0.15) ----------
 
 // Total minutes -> "8.30"
 function fmtHM(totalMin) {
@@ -545,39 +548,72 @@ function decToMin(h) {
   return Math.round(h * 60);
 }
 
-// Parse the typed value "2.30" (or "2.3", "2") -> { minutes, decimal } or null when invalid
-function parseHM(s) {
+// Typed decimal hours -> { minutes } or null when invalid. The fraction may be .00 to .99 (0.75 = 45 min)
+function parseDecimalHours(s) {
   s = s.trim().replace(",", ".");
-  const m = /^(\d{1,2})(?:\.(\d{1,2}))?$/.exec(s);
-  if (!m) return null;
-  const h = +m[1];
-  // "2.3" means 2.30, so the minutes are padded to two digits on the right
-  const mm = m[2] === undefined ? 0 : +(m[2].padEnd(2, "0"));
-  if (mm > 59) return null;
-  const total = h * 60 + mm;
-  if (total <= 0) return null;
-  return { minutes: total, decimal: total / 60 };
+  if (!/^(\d{1,2}(\.\d{0,4})?|\.\d{1,4})$/.test(s)) return null;
+  const minutes = Math.round(parseFloat(s) * 60);
+  if (!(minutes > 0)) return null;
+  return { minutes: minutes };
 }
 
-// Decimal hours sent to Odoo (2.30 typed -> 2.5)
-function toOdooHours(hm) {
-  return String(Math.round(hm.decimal * 1e6) / 1e6);
+// Decimal hours sent to Odoo (150 min -> 2.5)
+function toOdooHours(minutes) {
+  return String(Math.round(minutes / 60 * 1e6) / 1e6);
 }
 
-// Live hint under the hours field of the entry form
-$("hours").addEventListener("input", () => {
+// An hours cell keeps two data attributes:
+//   data-min     minutes of the value that is shown (H.MM)
+//   data-touched set while the user has typed something that is not converted yet
+
+function setHoursCell(el, minutes) {
+  el.value = fmtHM(minutes);
+  el.dataset.min = String(minutes);
+  delete el.dataset.touched;
+}
+
+function clearHoursCell(el) {
+  el.value = "";
+  delete el.dataset.min;
+  delete el.dataset.touched;
+}
+
+// Minutes of the cell right now, null when empty or invalid
+function hoursMinutes(el) {
+  if (!el.dataset.touched && el.dataset.min !== undefined) return Number(el.dataset.min);
+  const p = parseDecimalHours(el.value);
+  return p ? p.minutes : null;
+}
+
+// Convert what the user typed (0.25) to the H.MM text (0.15). Invalid text stays as typed
+function normalizeHoursCell(el) {
+  if (!el.dataset.touched) return;
+  const p = parseDecimalHours(el.value);
+  if (p) setHoursCell(el, p.minutes);
+}
+
+// Select the text on focus, mark it as typed on input, convert when the user leaves the cell
+function wireHoursCell(el, onChange) {
+  el.addEventListener("focus", () => el.select());
+  el.addEventListener("input", () => { el.dataset.touched = "1"; onChange(); });
+  el.addEventListener("blur", () => { normalizeHoursCell(el); onChange(); });
+}
+
+// Hint under the hours field of the entry form
+function updateHoursHint() {
+  const el = $("hours");
   const hint = $("hoursHint");
-  const v = $("hours").value;
-  if (!v.trim()) { hint.textContent = ""; hint.className = "hint"; return; }
-  const p = parseHM(v);
-  if (p) {
-    hint.textContent = "= " + Math.floor(p.minutes / 60) + "h " + pad(p.minutes % 60) + "m";
-    hint.className = "hint";
+  if (!el.value.trim()) { hint.textContent = ""; hint.className = "hint"; return; }
+  const m = hoursMinutes(el);
+  if (m) {
+    hint.textContent = "= " + fmtHM(m) + " Hrs (" + m + " min)";
+    hint.className = "hint good";
   } else {
-    hint.textContent = "Use H.MM, minutes 00-59 (example 2.30 = 2h 30m)";
+    hint.textContent = "Type decimal hours, example 0.25 = 15 min, 0.5 = 30 min, 1.5 = 1h 30m";
     hint.className = "hint bad";
   }
-});
+}
+wireHoursCell($("hours"), updateHoursHint);
 
 // ---------- unsaved changes guard ----------
 
@@ -841,15 +877,15 @@ function buildRow(body, r, idx) {
   st.descEl.value = r.description;
   tr.insertCell().appendChild(st.descEl);
 
-  // Hours (H.MM)
+  // Hours: shown as H.MM, the user types decimal hours (0.25 becomes 0.15)
   st.hrsEl = document.createElement("input");
   st.hrsEl.type = "text";
   st.hrsEl.className = "hrs";
-  st.hrsEl.value = fmtHM(decToMin(r.hours));
+  setHoursCell(st.hrsEl, decToMin(r.hours));
   tr.insertCell().appendChild(st.hrsEl);
 
   // Any change re-checks the changed rows, the total and the save bar
-  [st.taskSel, st.actSel, st.descEl, st.hrsEl].forEach(el => {
+  [st.taskSel, st.actSel, st.descEl].forEach(el => {
     const handler = () => {
       el.classList.remove("bad");
       if (el === st.descEl) autosize(st.descEl);
@@ -857,6 +893,17 @@ function buildRow(body, r, idx) {
     };
     el.addEventListener("input", handler);
     el.addEventListener("change", handler);
+  });
+
+  wireHoursCell(st.hrsEl, () => {
+    st.hrsEl.classList.remove("bad");
+    const m = hoursMinutes(st.hrsEl);
+    if (m === null) {
+      setEditMsg("Row " + (idx + 1) + ": type decimal hours, example 0.25 = 15 min, 0.5 = 30 min, 1.5 = 1h 30m", false);
+    } else if (st.hrsEl.dataset.touched) {
+      setEditMsg("Row " + (idx + 1) + ": " + fmtHM(m) + " Hrs (" + m + " min)", true);
+    }
+    updateDirty();
   });
 
   // Replace the single task option with the full task list of this project
@@ -885,10 +932,8 @@ function isDirty(st) {
   if (st.actSel.value !== (r.activityId === null ? "" : String(r.activityId))) return true;
   if (st.descEl.value !== r.description) return true;
 
-  const origMin = decToMin(r.hours);
-  if (st.hrsEl.value.trim() === fmtHM(origMin)) return false;
-  const hm = parseHM(st.hrsEl.value);
-  return !hm || hm.minutes !== origMin;
+  const m = hoursMinutes(st.hrsEl);
+  return m === null || m !== decToMin(r.hours);
 }
 
 // Refresh the highlights, the live total and the save bar
@@ -909,8 +954,8 @@ function updateDirty() {
 
     // Moved rows no longer belong to this date, so they are left out of the total
     if (!leaves) {
-      const hm = parseHM(st.hrsEl.value);
-      totalMin += hm ? hm.minutes : decToMin(st.r.hours);   // invalid hours keep the saved value in the total
+      const m = hoursMinutes(st.hrsEl);
+      totalMin += m !== null ? m : decToMin(st.r.hours);   // invalid hours keep the saved value in the total
     }
   });
 
@@ -924,6 +969,9 @@ function updateDirty() {
 
 // Save every changed row to Odoo
 async function saveChanges() {
+  // Convert typed decimal hours (0.25) to H.MM (0.15) before checking what changed
+  rowStates.forEach(st => normalizeHoursCell(st.hrsEl));
+
   const dirty = rowStates.filter(isDirty);
   if (!dirty.length) return;
 
@@ -936,9 +984,9 @@ async function saveChanges() {
       st.dateEl.classList.add("bad");
       error = error || "Row " + n + ": pick a valid date";
     }
-    if (!parseHM(st.hrsEl.value)) {
+    if (hoursMinutes(st.hrsEl) === null) {
       st.hrsEl.classList.add("bad");
-      error = error || "Row " + n + ": enter hours as H.MM, minutes 00-59 (example 2.30 = 2h 30m)";
+      error = error || "Row " + n + ": type decimal hours, example 0.25 = 15 min, 0.5 = 30 min, 1.5 = 1h 30m";
     }
     if (!st.taskSel.value) {
       st.taskSel.classList.add("bad");
@@ -961,7 +1009,7 @@ async function saveChanges() {
   let failure = null;
 
   for (const st of dirty) {
-    const hm = parseHM(st.hrsEl.value);
+    const minutes = hoursMinutes(st.hrsEl);
     const desc = st.descEl.value.trim();
     const newIso = dmyToIso(st.dateEl.value);
     try {
@@ -972,7 +1020,7 @@ async function saveChanges() {
           date: newIso,
           taskId: st.taskSel.value,
           activityId: st.actSel.value,
-          hours: toOdooHours(hm),
+          hours: toOdooHours(minutes),
           description: desc
         })
       });
@@ -986,10 +1034,10 @@ async function saveChanges() {
       r.activityId = st.actSel.value === "" ? null : Number(st.actSel.value);
       r.activity = st.actSel.value === "" ? "" : st.actSel.options[st.actSel.selectedIndex].textContent;
       r.description = desc;
-      r.hours = hm.decimal;
+      r.hours = minutes / 60;
       st.dateEl.value = isoToDmy(newIso);
       st.descEl.value = desc;
-      st.hrsEl.value = fmtHM(hm.minutes);
+      setHoursCell(st.hrsEl, minutes);
       done++;
     } catch (e) {
       failure = "Row " + (st.idx + 1) + ": " + e.message;
@@ -1018,48 +1066,45 @@ $("discardAll").addEventListener("click", () => {
 });
 window.addEventListener("resize", () => rowStates.forEach(st => autosize(st.descEl)));
 
-//---------- copy the saved timesheets of the loaded date ----------
+// ---------- copy the saved timesheets of the loaded date ----------
 
-//true adds the hours after each line, example: 1. Description (2.30 Hrs)
-const COPY_WITH_HOURS = false;
-
-//Copy text to the clipboard (the clipboard API needs https or localhost, so http:// pages use the fallback)
+// Copy text to the clipboard (the clipboard API needs https or localhost, so http:// pages use the fallback)
 async function copyText(text) {
-if (navigator.clipboard && window.isSecureContext) {
- await navigator.clipboard.writeText(text);
- return;
-}
-// Fallback for http:// pages
-const ta = document.createElement("textarea");
-ta.value = text;
-ta.style.position = "fixed";
-ta.style.left = "-9999px";
-ta.style.top = "0";
-document.body.appendChild(ta);
-ta.focus();
-ta.select();
-let ok = false;
-try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
-document.body.removeChild(ta);
-if (!ok) throw new Error("The browser did not allow copying");
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  // Fallback for http:// pages
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.left = "-9999px";
+  ta.style.top = "0";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+  document.body.removeChild(ta);
+  if (!ok) throw new Error("The browser did not allow copying");
 }
 
 $("copyBtn").addEventListener("click", async () => {
-if (!lastRows.length) {
- setEditMsg("No timesheet entries to copy for this date", false);
- return;
-}
-// One numbered line per entry: 1. description (line breaks inside a description become spaces)
-const text = lastRows.map((r, i) => {
- const line = r.description.replace(/\s*[\r\n]+\s*/g, " ").trim();
- return (i + 1) + ". " + line + (COPY_WITH_HOURS ? " (" + fmtHM(decToMin(r.hours)) + " Hrs)" : "");
-}).join("\n");
+  if (!lastRows.length) {
+    setEditMsg("No timesheet entries to copy for this date", false);
+    return;
+  }
+  // One numbered line per entry: 1. description (line breaks inside a description become spaces)
+  const text = lastRows.map((r, i) => {
+    const line = r.description.replace(/\s*[\r\n]+\s*/g, " ").trim();
+    return (i + 1) + ". " + line + (COPY_WITH_HOURS ? " (" + fmtHM(decToMin(r.hours)) + " Hrs)" : "");
+  }).join("\n");
 
-try {
- await copyText(text);
- setEditMsg("Copied " + lastRows.length + (lastRows.length === 1 ? " entry" : " entries")
-         + (hasUnsaved() ? " (saved values only, unsaved changes are not included)" : ""), true);
-} catch (e) { setEditMsg(e.message, false); }
+  try {
+    await copyText(text);
+    setEditMsg("Copied " + lastRows.length + (lastRows.length === 1 ? " entry" : " entries")
+            + (hasUnsaved() ? " (saved values only, unsaved changes are not included)" : ""), true);
+  } catch (e) { setEditMsg(e.message, false); }
 });
 
 // ---------- tasks (entry form) ----------
@@ -1114,9 +1159,11 @@ $("save").addEventListener("click", async () => {
     show("Enter a valid date as DD/MM/YYYY", false);
     return;
   }
-  const hm = parseHM($("hours").value);
-  if (!hm) {
-    show("Enter hours as H.MM, minutes 00-59 (example 2.30 = 2h 30m)", false);
+  // Convert the typed decimal hours (0.25) to H.MM (0.15) first
+  normalizeHoursCell($("hours"));
+  const minutes = hoursMinutes($("hours"));
+  if (!minutes) {
+    show("Type decimal hours, example 0.25 = 15 min, 0.5 = 30 min, 1.5 = 1h 30m", false);
     return;
   }
   const body = new URLSearchParams({
@@ -1124,7 +1171,7 @@ $("save").addEventListener("click", async () => {
     taskId: $("task").value,
     activityId: $("activity").value,
     date: iso,
-    hours: toOdooHours(hm),   // Odoo expects decimal hours (2.30 -> 2.5)
+    hours: toOdooHours(minutes),   // Odoo expects decimal hours (150 min -> 2.5)
     description: $("desc").value
   });
   if (!body.get("projectId") || !body.get("taskId") || !body.get("description").trim()) {
@@ -1137,10 +1184,11 @@ $("save").addEventListener("click", async () => {
   $("save").disabled = true;
   try {
     const r = await getJson("api/timesheet", { method: "POST", body });
-    show("Timesheet saved (" + fmtHM(hm.minutes) + " Hrs). Odoo id = " + r.id, true);
+    show("Timesheet saved (" + fmtHM(minutes) + " Hrs). Odoo id = " + r.id, true);
     // Keep project/task/activity for the next entry, clear the rest
-    $("hours").value = "";
+    clearHoursCell($("hours"));
     $("hoursHint").textContent = "";
+    $("hoursHint").className = "hint";
     $("desc").value = "";
     setEditMsg("", true);
     loadDay();   // refresh the table and totals

@@ -1,2 +1,15 @@
+test/Util.class
+odoo/OdooClient.class
+test/ListTasks.class
 com/ExcelToOracleInserter/ExcelToOracleInserter.class
+test/ListDb.class
 com/ExcelToOracleInserter/ExcelToOracleInserter$1.class
+odoo/BasicAuthFilter.class
+odoo/OdooApiServlet.class
+test/PdfToExcel$Voter.class
+test/InsertTS.class
+test/ListProjects.class
+test/FindActivityField2.class
+test/ListActivityTypes.class
+test/ReadTS.class
+test/PdfToExcel.class
