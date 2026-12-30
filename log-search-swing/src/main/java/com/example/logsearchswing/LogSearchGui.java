@@ -205,7 +205,7 @@ public class LogSearchGui {
         lc.insets = new Insets(8, 0, 0, 8);
         panel.add(label("Context Lines:"), lc);
 
-        SpinnerNumberModel spinModel = new SpinnerNumberModel(20, 0, 20, 1);
+        SpinnerNumberModel spinModel = new SpinnerNumberModel(50, 0, 50, 1);
         contextSpinner = new JSpinner(spinModel);
         contextSpinner.setFont(FONT_FIELD);
         styleSpinner(contextSpinner);
